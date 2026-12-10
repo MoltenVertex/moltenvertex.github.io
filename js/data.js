@@ -105,7 +105,7 @@ const PROJECTS = [
   {
     name: 'MVScenarioPlus',
     href: './mvscenarioplus/',
-    description: 'Blog and download page for the MVScenarioPlus BveEX extension for BVE Trainsim 5.8 and 6: a thumbnail-based scenario selector that lets you pick route and train independently, in English, Japanese, and Indonesian.',
+    description: 'Blog and download page for the MVScenarioPlus BveEX extension for BVE Trainsim 5.8 and 6: an easy scenario selector that lets you pick route and train independently, in English, Japanese, and Indonesian.',
     tech: 'HTML/Docs',
     line: 'blue',
     lineName: 'BLUE LINE',
