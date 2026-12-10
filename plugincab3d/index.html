@@ -4,11 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MVCab3D — 3D Cab Plugin for BVE Trainsim 5</title>
+  <title>MVCab3D: 3D Cab Plugin for BVE Trainsim 5</title>
   <meta name="description" content="MVCab3D is a static 3D cab plugin for BVE Trainsim 5. Blog post and installation tutorial in English, Japanese, and Indonesian.">
   <meta name="theme-color" content="#f0f0f0">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="MVCab3D — 3D Cab Plugin for BVE Trainsim 5">
+  <meta property="og:title" content="MVCab3D: 3D Cab Plugin for BVE Trainsim 5">
   <meta property="og:description" content="Install a real 3D cab in BVE with the MVCab3D BveEX plugin. Tutorial available in EN / JP / ID.">
   <meta property="og:url" content="https://moltenvertex.github.io/plugincab3d/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F39700'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='24' font-weight='900' fill='%23ffffff' text-anchor='middle'%3EMV%3C/text%3E%3C/svg%3E">
@@ -107,11 +107,22 @@
                 </tbody>
               </table>
             </div>
-            <p class="doc-callout">BveEX is a third-party loader by automatic9045 and is not redistributed here. Download it from the <a href="https://github.com/automatic9045/BveEX/releases" target="_blank" rel="noopener">official BveEX releases page</a>.</p>
+            <p class="doc-callout">BveEX is a third-party loader by automatic9045 and is not redistributed here. If you don't have it yet, follow the BveEX tutorial in the next section using the <a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">official BveEX download page</a> and install the latest release.</p>
           </section>
 
           <section class="doc-section">
-            <h3>1. Download the plugin files</h3>
+            <h3>1. Install BveEX (first time only)</h3>
+            <p>Skip this section if the latest BveEX already works on your PC. Otherwise:</p>
+            <ol class="doc-steps">
+              <li><strong>Open the <a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">official BveEX download page</a>.</strong> Get the latest release. The exe installer version is recommended. If the page says the server is busy and asks you to download from GitHub directly, use the <a href="https://github.com/automatic9045/BveEX/releases/latest/" target="_blank" rel="noopener">latest GitHub release</a> instead.</li>
+              <li><strong>Run the installer.</strong> Open the downloaded <code>BveEx_(version)_Setup.exe</code> and follow the on-screen instructions. Administrator rights are not needed.</li>
+              <li><strong>Test it.</strong> Start BVE and open a BveEX sample scenario (the simple sample scenario works). An error can appear while loading and disappear before loading finishes. If the scenario opens with no remaining errors, BveEX is ready.</li>
+            </ol>
+            <p class="doc-callout">On BVE 5.8, the exe installer normally handles the extra BVE 5 setup automatically. If BveEX works in BVE 6 but not in BVE 5, follow the official <a href="https://bveex.okaoka-depot.com/download/bve5support/" target="_blank" rel="noopener">BVE 5 support page</a>.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>2. Download the plugin files</h3>
             <p>Get <code>MVCab3D.zip</code> from the download panel on this page and unpack it. You need the three vehicle plugin files:</p>
             <ul class="doc-list">
               <li><code>MVCab3D.dll</code> &mdash; the vehicle plugin.</li>
@@ -121,7 +132,7 @@
           </section>
 
           <section class="doc-section">
-            <h3>2. Install per train</h3>
+            <h3>3. Install per train</h3>
             <ol class="doc-steps">
               <li><strong>Install BveEX 2.0.8 or newer.</strong> Launch BVE once after installing so BveEX initialises its folders.</li>
               <li><strong>Open the train folder.</strong> This is the folder that contains the vehicle's <code>.txt</code> file.</li>
@@ -141,7 +152,7 @@
           </section>
 
           <section class="doc-section">
-            <h3>3. Prepare the cab mesh</h3>
+            <h3>4. Prepare the cab mesh</h3>
             <ul class="doc-list">
               <li><strong>Format:</strong> DirectX <code>.x</code>, text or binary; Metasequoia saves <code>.x</code> natively. The easiest way is <strong>Blender</strong>: model or import your cab, then export it with the free <a href="https://extensions.blender.org/add-ons/bve-import-export/" target="_blank" rel="noopener">BVE Import/Export add-on</a> (install it from Blender's official Extensions page).</li>
               <li><strong>Units and axes:</strong> metres, with <strong>+X right</strong>, <strong>+Y up</strong> and <strong>+Z forward</strong>.</li>
@@ -154,7 +165,7 @@
           </section>
 
           <section class="doc-section">
-            <h3>4. Configuration reference</h3>
+            <h3>5. Configuration reference</h3>
             <p><code>MVCab3D.txt</code> is plain UTF-8 text. The first line is a free-form header, then <code>Key = Value</code> lines; <code>#</code> starts a comment.</p>
             <div class="doc-table-wrap">
               <table class="doc-table">
@@ -184,7 +195,7 @@
           </section>
 
           <section class="doc-section">
-            <h3>5. Troubleshooting</h3>
+            <h3>6. Troubleshooting</h3>
             <p>Check <code>MVCab3D.log</code> next to the DLL first. It is the fastest way to see whether the plugin loaded and which mesh path it tried.</p>
             <div class="doc-table-wrap">
               <table class="doc-table">
@@ -206,7 +217,7 @@
           </section>
 
           <section class="doc-section">
-            <h3>6. Known limitations</h3>
+            <h3>7. Known limitations</h3>
             <ul class="doc-list">
               <li>Static geometry only. Throttle handles, brake handles and animated parts are not supported in this version.</li>
               <li>No live 3D gauges yet. Model static dials into the mesh for now.</li>
@@ -259,11 +270,22 @@
                 </tbody>
               </table>
             </div>
-            <p class="doc-callout">BveEXはautomatic9045氏によるサードパーティ製ローダーで、ここでは再配布していません。<a href="https://github.com/automatic9045/BveEX/releases" target="_blank" rel="noopener">BveEX公式リリースページ</a>からダウンロードしてください。</p>
+            <p class="doc-callout">BveEXはautomatic9045氏によるサードパーティ製ローダーで、ここでは再配布していません。まだ入れていない場合は、次のセクションのBveEXの手順に沿って<a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">BveEX公式ダウンロードページ</a>から最新版をダウンロードしてください。</p>
           </section>
 
           <section class="doc-section">
-            <h3>1. プラグインファイルをダウンロード</h3>
+            <h3>1. BveEXをインストールする（初めての方のみ）</h3>
+            <p>最新のBveEXがすでに入っていて動作している場合は、このセクションを飛ばしてください。そうでない場合は次のとおりです。</p>
+            <ol class="doc-steps">
+              <li><strong><a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">公式のBveEXダウンロードページ</a>を開きます。</strong> 最新版をダウンロードしてください。exeインストーラー版が推奨です。サーバー混雑のためGitHubから直接ダウンロードするよう表示された場合は、代わりに<a href="https://github.com/automatic9045/BveEX/releases/latest/" target="_blank" rel="noopener">GitHubの最新リリース</a>を使ってください。</li>
+              <li><strong>インストーラーを実行します。</strong> ダウンロードした<code>BveEx_(version)_Setup.exe</code>を開き、画面の指示に従ってください。管理者権限は不要です。</li>
+              <li><strong>動作を確認します。</strong> BVEを起動し、BveEXのサンプルシナリオ（シンプルなサンプルで構いません）を開いてください。読み込み中にエラーが表示されても、完了までに消えることがあります。エラーが残らずシナリオが開ければ、BveEXの準備ができています。</li>
+            </ol>
+            <p class="doc-callout">BVE 5.8では、exeインストーラー版がBVE 5向けの追加作業を原則として自動で行います。BVE 6では動くのにBVE 5では動かない場合は、公式の<a href="https://bveex.okaoka-depot.com/download/bve5support/" target="_blank" rel="noopener">BVE 5サポートページ</a>の手順を試してください。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>2. プラグインファイルをダウンロード</h3>
             <p>このページのダウンロードパネルから<code>MVCab3D.zip</code>を取得して展開します。必要なのは車両用プラグインの3ファイルです。</p>
             <ul class="doc-list">
               <li><code>MVCab3D.dll</code> &mdash; 車両用プラグイン本体。</li>
@@ -273,7 +295,7 @@
           </section>
 
           <section class="doc-section">
-            <h3>2. 車両ごとに導入</h3>
+            <h3>3. 車両ごとに導入</h3>
             <ol class="doc-steps">
               <li><strong>BveEX 2.0.8以降をインストールします。</strong> インストール後にBVEを一度起動し、BveEXのフォルダを初期化させます。</li>
               <li><strong>車両フォルダを開きます。</strong> 車両の<code>.txt</code>ファイルがあるフォルダです。</li>
@@ -293,7 +315,7 @@
           </section>
 
           <section class="doc-section">
-            <h3>3. 運転台メッシュの準備</h3>
+            <h3>4. 運転台メッシュの準備</h3>
             <ul class="doc-list">
               <li><strong>形式:</strong> DirectX <code>.x</code>（テキストまたはバイナリ）。Metasequoiaは<code>.x</code>を直接保存できます。最も簡単なのは<strong>Blender</strong>で制作し、無償の<a href="https://extensions.blender.org/add-ons/bve-import-export/" target="_blank" rel="noopener">BVE Import/Exportアドオン</a>でエクスポートする方法です（Blender公式Extensionsから入手できます）。</li>
               <li><strong>単位と軸:</strong> メートル単位。<strong>+Xが右</strong>、<strong>+Yが上</strong>、<strong>+Zが前</strong>です。</li>
@@ -306,7 +328,7 @@
           </section>
 
           <section class="doc-section">
-            <h3>4. 設定リファレンス</h3>
+            <h3>5. 設定リファレンス</h3>
             <p><code>MVCab3D.txt</code>はUTF-8のテキストファイルです。1行目は自由なヘッダー、以降は<code>Key = Value</code>形式で、<code>#</code>から始まる行はコメントです。</p>
             <div class="doc-table-wrap">
               <table class="doc-table">
@@ -336,7 +358,7 @@
           </section>
 
           <section class="doc-section">
-            <h3>5. トラブルシューティング</h3>
+            <h3>6. トラブルシューティング</h3>
             <p>まずDLLの隣にある<code>MVCab3D.log</code>を確認してください。プラグインが読み込まれたか、どのメッシュパスを試したかを最も早く確認できます。</p>
             <div class="doc-table-wrap">
               <table class="doc-table">
@@ -358,7 +380,7 @@
           </section>
 
           <section class="doc-section">
-            <h3>6. 既知の制限</h3>
+            <h3>7. 既知の制限</h3>
             <ul class="doc-list">
               <li>静的な形状のみです。マスコン・ブレーキハンドル・可動部はこのバージョンでは対応していません。</li>
               <li>動く3D計器は未対応です。現在は静的な計器をメッシュに作り込んでください。</li>
@@ -411,11 +433,22 @@
                 </tbody>
               </table>
             </div>
-            <p class="doc-callout">BveEX adalah loader pihak ketiga dari automatic9045 dan tidak disertakan di sini. Unduh dari <a href="https://github.com/automatic9045/BveEX/releases" target="_blank" rel="noopener">halaman rilis resmi BveEX</a>.</p>
+            <p class="doc-callout">BveEX adalah loader pihak ketiga dari automatic9045 dan tidak disertakan di sini. Kalau belum punya, ikuti tutorial BveEX di bagian berikutnya dari <a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">halaman download resmi BveEX</a> dan pasang rilisan terbarunya.</p>
           </section>
 
           <section class="doc-section">
-            <h3>1. Unduh file plugin</h3>
+            <h3>1. Pasang BveEX (khusus pertama kali)</h3>
+            <p>Lewati bagian ini kalau BveEX terbaru sudah terpasang dan berfungsi di PC kamu. Kalau belum:</p>
+            <ol class="doc-steps">
+              <li><strong>Buka <a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">halaman download resmi BveEX</a>.</strong> Ambil rilisan terbarunya. Versi exe installer yang direkomendasikan. Kalau halamannya bilang server sedang sibuk dan minta download langsung dari GitHub, pakai <a href="https://github.com/automatic9045/BveEX/releases/latest/" target="_blank" rel="noopener">rilisan terbaru di GitHub</a> sebagai gantinya.</li>
+              <li><strong>Jalankan installer-nya.</strong> Buka <code>BveEx_(version)_Setup.exe</code> yang sudah didownload dan ikuti petunjuk di layar. Hak administrator nggak diperlukan.</li>
+              <li><strong>Tes dulu.</strong> Jalankan BVE lalu buka skenario sampel BveEX (skenario sampel sederhana bisa dipakai). Error bisa muncul pas loading dan hilang sebelum loading selesai. Kalau skenarionya kebuka tanpa error yang tersisa, BveEX sudah siap.</li>
+            </ol>
+            <p class="doc-callout">Di BVE 5.8, exe installer biasanya menangani setup tambahan BVE 5 secara otomatis. Kalau BveEX jalan di BVE 6 tapi nggak di BVE 5, ikuti <a href="https://bveex.okaoka-depot.com/download/bve5support/" target="_blank" rel="noopener">halaman dukungan BVE 5</a> resminya.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>2. Unduh file plugin</h3>
             <p>Ambil <code>MVCab3D.zip</code> dari panel unduhan di halaman ini lalu ekstrak. Kamu perlu tiga file plugin kendaraan:</p>
             <ul class="doc-list">
               <li><code>MVCab3D.dll</code> &mdash; plugin kendaraan.</li>
@@ -425,7 +458,7 @@
           </section>
 
           <section class="doc-section">
-            <h3>2. Pasang per kereta (disarankan)</h3>
+            <h3>3. Pasang per kereta (disarankan)</h3>
             <ol class="doc-steps">
               <li><strong>Pasang BveEX 2.0.8 atau lebih baru.</strong> Jalankan BVE sekali setelah instalasi agar BveEX menyiapkan foldernya.</li>
               <li><strong>Buka folder kereta.</strong> Ini folder yang berisi file <code>.txt</code> kendaraan.</li>
@@ -445,7 +478,7 @@
           </section>
 
           <section class="doc-section">
-            <h3>3. Menyiapkan mesh cab</h3>
+            <h3>4. Menyiapkan mesh cab</h3>
             <ul class="doc-list">
               <li><strong>Format:</strong> DirectX <code>.x</code>, teks atau biner; Metasequoia menyimpan <code>.x</code> secara native. Cara termudah pakai <strong>Blender</strong>: buat atau impor cab-nya, lalu ekspor dengan add-on gratis <a href="https://extensions.blender.org/add-ons/bve-import-export/" target="_blank" rel="noopener">BVE Import/Export</a> (pasang dari halaman Extensions resmi Blender).</li>
               <li><strong>Satuan dan sumbu:</strong> meter, dengan <strong>+X ke kanan</strong>, <strong>+Y ke atas</strong>, dan <strong>+Z ke depan</strong>.</li>
@@ -458,7 +491,7 @@
           </section>
 
           <section class="doc-section">
-            <h3>4. Referensi konfigurasi</h3>
+            <h3>5. Referensi konfigurasi</h3>
             <p><code>MVCab3D.txt</code> adalah teks UTF-8 biasa. Baris pertama adalah header bebas, lalu baris <code>Key = Value</code>; <code>#</code> memulai komentar.</p>
             <div class="doc-table-wrap">
               <table class="doc-table">
@@ -488,7 +521,7 @@
           </section>
 
           <section class="doc-section">
-            <h3>5. Pemecahan masalah</h3>
+            <h3>6. Pemecahan masalah</h3>
             <p>Periksa <code>MVCab3D.log</code> di samping DLL terlebih dahulu. Itu cara tercepat untuk melihat apakah plugin termuat dan path mesh apa yang dicoba.</p>
             <div class="doc-table-wrap">
               <table class="doc-table">
@@ -510,7 +543,7 @@
           </section>
 
           <section class="doc-section">
-            <h3>6. Batasan yang diketahui</h3>
+            <h3>7. Batasan yang diketahui</h3>
             <ul class="doc-list">
               <li>Hanya geometri statis. Tuas throttle, tuas rem, dan bagian bergerak belum didukung di versi ini.</li>
               <li>Belum ada gauge 3D yang hidup. Untuk sekarang, buat dial statis di dalam mesh.</li>

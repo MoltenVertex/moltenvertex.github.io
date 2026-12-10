@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MVScenarioPlus: Thumbnail scenario selector for BVE Trainsim 5.8 / 6</title>
+  <meta name="description" content="MVScenarioPlus is a BveEX extension for BVE Trainsim 5.8 and 6 that replaces the native scenario window with a thumbnail-based selector. Pick route, timetable, variant, and train independently. Download the DLL and drop it into the BveEX Extensions folder.">
+  <meta name="theme-color" content="#f0f0f0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MVScenarioPlus: Thumbnail scenario selector for BVE Trainsim 5.8 / 6">
+  <meta property="og:description" content="Pick route and train independently in BVE 5.8 and 6. Guide in English, Japanese, and Indonesian.">
+  <meta property="og:url" content="https://moltenvertex.github.io/mvscenarioplus/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300A1E9'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='24' font-weight='900' fill='%23ffffff' text-anchor='middle'%3EMV%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var supported = ['en', 'jp', 'id'];
+      var saved = null;
+      try { saved = localStorage.getItem('mv-lang'); } catch (e) { }
+      if (supported.indexOf(saved) === -1) {
+        var nav = (navigator.language || 'en').toLowerCase();
+        saved = nav.indexOf('ja') === 0 ? 'jp' : nav.indexOf('id') === 0 ? 'id' : 'en';
+      }
+      document.documentElement.dataset.lang = saved;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/editors.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../js/theme.js"></script>
+</head>
+
+<body class="cab-theme doc-page">
+
+  <div class="top-bar">
+    <a href="../index.html" class="back-station-chip">&#8592; Station</a>
+    <span>MVScenarioPlus</span>
+    <span class="meta">Blog / Download</span>
+  </div>
+
+  <div class="name-board">
+    <div class="station-medallion">
+      <span class="letter">S</span>
+      <span class="number">09</span>
+    </div>
+    <div class="title-group">
+      <h1>MVScenarioPlus</h1>
+      <div class="subtitle">Thumbnail scenario selector for BVE Trainsim 5.8 / 6</div>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="btn lang-btn" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="btn lang-btn" data-lang="jp" aria-pressed="false">JP</button>
+      <button type="button" class="btn lang-btn" data-lang="id" aria-pressed="false">ID</button>
+    </div>
+  </div>
+
+  <div class="direction-bar">
+    <span class="line-stripe"></span>
+    <span class="arrow">&#8594;</span>
+    <span class="label">Article</span>
+    <span class="dest">Thumbnail scenario selector &middot; BVE Trainsim 5.8 / 6 &middot; BveEX extension</span>
+  </div>
+
+  <main class="doc-main">
+    <div class="doc-shell">
+
+      <article class="card doc-article">
+
+        <!-- ══════════ ENGLISH ══════════ -->
+        <div class="lang-panel" data-lang="en" lang="en">
+          <div class="doc-kicker">Blog / Download</div>
+          <h2>Pick your route and train, your way</h2>
+          <div class="doc-meta">
+            <span>December 10, 2026</span>
+            <span>~5 min read</span>
+            <span class="badge blue">BVE 5.8</span>
+            <span class="badge blue">BVE 6</span>
+            <span class="badge teal">BveEX</span>
+          </div>
+          <p class="doc-lead">MVScenarioPlus is a BveEX extension for BVE Trainsim 5.8 and 6 that replaces the native scenario window with a thumbnail-based selector. Pick a route and a train independently, no need to edit scenario files. Nothing on disk is modified: your scenario, route, and train files stay exactly as they are, and train/route swaps apply only to that launch.</p>
+
+          <section class="doc-section">
+            <h3>What it does</h3>
+            <ul class="doc-list">
+              <li><strong>Route and train, picked independently.</strong> Choose any train for any scenario, no scenario file editing needed.</li>
+              <li><strong>Recommended train, pre-selected.</strong> Selecting a route auto-selects its recommended train, which you can override with any other train.</li>
+              <li><strong>Route variant selector.</strong> Leave it on <em>Auto</em> for BVE's default random pick, or choose a specific map file for scenarios that have several route variants.</li>
+              <li><strong>Optional default mode.</strong> Turn on &ldquo;MVScenarioPlus as default&rdquo; in the right-click menu, and BVE's open-scenario action opens this window instead of the native one.</li>
+              <li><strong>Three languages.</strong> English, Japanese, and Indonesian via the flag buttons at the top right. UI texts can be edited in <code>MVScenarioPlus.ini</code>.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h3>Before you start</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Component</th><th>Requirement</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>BVE Trainsim</td><td>5.8 or 6.x</td></tr>
+                  <tr><td>BveEX</td><td>The latest BveEX installed and working (2.0 or newer)</td></tr>
+                  <tr><td>Setup</td><td>Copy the DLL into the BveEX Extensions folder. The settings file (<code>MVScenarioPlus.ini</code>) is created automatically on first use.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="doc-callout">BveEX is made by automatic9045 and isn't included here. If you don't have it yet, follow the BveEX tutorial in the next section using the <a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">official BveEX download page</a>. Install the latest release, then come back here for MVScenarioPlus.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>1. Install BveEX (first time only)</h3>
+            <p>Skip this section if the latest BveEX already works on your PC. Otherwise:</p>
+            <ol class="doc-steps">
+              <li><strong>Open the <a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">official BveEX download page</a>.</strong> Get the latest release. The exe installer version is recommended. If the page says the server is busy and asks you to download from GitHub directly, use the <a href="https://github.com/automatic9045/BveEX/releases/latest/" target="_blank" rel="noopener">latest GitHub release</a> instead.</li>
+              <li><strong>Run the installer.</strong> Open the downloaded <code>BveEx_(version)_Setup.exe</code> and follow the on-screen instructions. Administrator rights are not needed.</li>
+              <li><strong>Test it.</strong> Start BVE and open a BveEX sample scenario (the simple sample scenario works). An error can appear while loading and disappear before loading finishes. If the scenario opens with no remaining errors, BveEX is ready.</li>
+            </ol>
+            <p class="doc-callout">On BVE 5.8, the exe installer normally handles the extra BVE 5 setup automatically. If BveEX works in BVE 6 but not in BVE 5, follow the official <a href="https://bveex.okaoka-depot.com/download/bve5support/" target="_blank" rel="noopener">BVE 5 support page</a>.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>2. Download and unzip</h3>
+            <p>Grab <code>MVScenarioPlus.zip</code> from the panel on this page and extract it somewhere easy to find, like your Desktop. Inside is a single file, <code>MVScenarioPlus.dll</code>. No config file is included. Settings are created automatically on first use (see Notes).</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>3. Install</h3>
+            <ol class="doc-steps">
+              <li><strong>Close BVE completely.</strong></li>
+              <li><strong>Copy <code>MVScenarioPlus.dll</code> into your BveEX Extensions folder.</strong> With a standard install it's <code>C:\Users\Public\Documents\BveEX\2.0\Extensions</code>. If you installed BveEX somewhere else, use the equivalent <code>BveEx\2.0\Extensions</code> folder of your installation.</li>
+              <li><strong>Start BVE, right-click the main window, and choose &ldquo;MVScenarioPlus&rdquo;.</strong> By default, this is how you open it. To make MVScenarioPlus the default scenario window, right-click the main window again and click &ldquo;MVScenarioPlus as default&rdquo; in the menu. BVE's open-scenario action will then open this window instead of the native one.</li>
+              <li><strong>On first use, set your Scenarios folder</strong> in the path box at the top (folder icon to browse), then press <em>Refresh</em>.</li>
+            </ol>
+            <pre class="code-block">C:\Users\Public\Documents\BveEX\2.0\Extensions\MVScenarioPlus.dll</pre>
+            <p class="doc-warn">Don't leave two versions in the folder. If you still have an older <code>MVScenarioPlus.dll</code>, a <code>.disabled</code> file, or a renamed backup, remove it first. Two copies doing the same job will clash.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>4. How to use</h3>
+            <ol class="doc-steps">
+              <li><strong>Click a route card on the left.</strong> Its scenarios appear in the &ldquo;Scenario (timetable)&rdquo; dropdown, then pick the timetable you want.</li>
+              <li><strong>Variant:</strong> leave it on <em>Auto (random)</em> for BVE's default random map pick, or choose a specific variant map file.</li>
+              <li><strong>Click any train in the Train list</strong> (or press <em>Route default</em> to go back to the train named in the scenario file).</li>
+              <li><strong>Press Start.</strong></li>
+            </ol>
+            <p class="doc-warn">The route and train must come from the same BVE version. You cannot mix a BVE 5.8 route with a BVE 6 train, or a BVE 6 route with a BVE 5.8 train. Pick a train that matches the route's BVE version.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>Notes</h3>
+            <ul class="doc-list">
+              <li>A settings file (<code>MVScenarioPlus.ini</code>) is created automatically next to the DLL on first use. It stores your folder, language, eye-toggle state, and remembered train choices. Deleting it is safe. It will be regenerated with defaults.</li>
+              <li>Trains whose files are not found on disk are hidden from the train list. If a scenario's recommended train is missing, a warning shows its name. Just pick another train.</li>
+              <li>Found a text you want to change? Edit the <code>Tr.en.*</code>, <code>Tr.ja.*</code> or <code>Tr.id.*</code> lines in <code>MVScenarioPlus.ini</code>. Your edits are kept on save.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h3>Troubleshooting</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Symptom</th><th>What to do</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>No routes or trains shown</td><td>Set your Scenarios folder in the path box at the top (folder icon to browse), then press <em>Refresh</em>. Trains whose files aren't found on disk are hidden from the list.</td></tr>
+                  <tr><td>Warning about a missing train</td><td>The scenario's recommended train wasn't found on disk, and the warning shows its name. Just pick another train from the list.</td></tr>
+                  <tr><td>MVScenarioPlus doesn't appear</td><td>Make sure the latest BveEX is installed and working, the DLL sits directly in <code>Extensions</code> (not in a subfolder), and there's only one copy. Close BVE completely before copying it in, then right-click the main window and choose &ldquo;MVScenarioPlus&rdquo;.</td></tr>
+                  <tr><td>Something looks off in a scenario</td><td>Take the DLL out and reload the scenario with the native window to see if the problem is with the scenario itself or with MVScenarioPlus.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="doc-section">
+            <h3>Uninstall</h3>
+            <p>Close BVE and delete <code>MVScenarioPlus.dll</code> from the Extensions folder (optionally also <code>MVScenarioPlus.ini</code>). The native BVE scenario window works exactly as before.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>About</h3>
+            <p>MVScenarioPlus v1.0.0.0 is made by MoltenVertex. Website content &copy; 2026 MoltenVertex. BveEX is by automatic9045 and isn't included in this download.</p>
+          </section>
+        </div>
+
+        <!-- ══════════ JAPANESE ══════════ -->
+        <div class="lang-panel" data-lang="jp" lang="ja">
+          <div class="doc-kicker">ブログ / ダウンロード</div>
+          <h2>路線と車両を、好きに組み合わせて</h2>
+          <div class="doc-meta">
+            <span>2026年12月10日</span>
+            <span>約5分</span>
+            <span class="badge blue">BVE 5.8</span>
+            <span class="badge blue">BVE 6</span>
+            <span class="badge teal">BveEX</span>
+          </div>
+          <p class="doc-lead">MVScenarioPlusは、BVE Trainsim 5.8および6向けのBveEX拡張で、標準のシナリオ選択画面をサムネイル式のセレクターに置き換えます。路線と車両を別々に選べて、シナリオファイルの編集は不要です。ディスク上のファイルは一切変更されず、路線・車両の入れ替えはその起動のみに効きます。</p>
+
+          <section class="doc-section">
+            <h3>できること</h3>
+            <ul class="doc-list">
+              <li><strong>路線と車両を独立に選択。</strong> どんなシナリオにも任意の車両を選べます。シナリオファイルを編集する必要はありません。</li>
+              <li><strong>おすすめ車両を自動選択。</strong> 路線を選ぶと、その路線のおすすめ車両が自動で選ばれます。ほかの車両への変更も自由です。</li>
+              <li><strong>路線バリアントセレクター。</strong> <em>Auto</em> のままでBVE標準のランダム選択か、複数の路線バリアントを持つシナリオでは特定のマップファイルを選べます。</li>
+              <li><strong>既定にするモード（任意）。</strong>右クリックメニューの「MVScenarioPlus as default」を有効にすると、BVEのシナリオを開く操作で標準画面の代わりにこのウィンドウが開きます。</li>
+              <li><strong>3言語対応。</strong> 右上の旗ボタンで英語・日本語・インドネシア語を切り替えられます。UIの文言は<code>MVScenarioPlus.ini</code>で編集できます。</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h3>はじめる前に</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>項目</th><th>要件</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>BVE Trainsim</td><td>5.8 または 6.x</td></tr>
+                  <tr><td>BveEX</td><td>最新のBveEXがインストール済みで、正常に動作していること（2.0以降）</td></tr>
+                  <tr><td>設定</td><td>DLLをBveEXのExtensionsフォルダにコピーするだけです。設定ファイル（<code>MVScenarioPlus.ini</code>）は初回起動時に自動で作られます。</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="doc-callout">BveEXはautomatic9045氏が作ったローダーで、ここには含まれません。まだ入れていない場合は、次のセクションのBveEXの手順に沿って<a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">公式ダウンロードページ</a>から入れてください。最新版を入れたら、このページに戻ってMVScenarioPlusの手順に進みます。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>1. BveEXをインストールする（初めての方のみ）</h3>
+            <p>最新のBveEXがすでに入っていて動作している場合は、このセクションを飛ばしてください。そうでない場合は次のとおりです。</p>
+            <ol class="doc-steps">
+              <li><strong><a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">公式のBveEXダウンロードページ</a>を開きます。</strong> 最新版をダウンロードしてください。exeインストーラー版が推奨です。サーバー混雑のためGitHubから直接ダウンロードするよう表示された場合は、代わりに<a href="https://github.com/automatic9045/BveEX/releases/latest/" target="_blank" rel="noopener">GitHubの最新リリース</a>を使ってください。</li>
+              <li><strong>インストーラーを実行します。</strong> ダウンロードした<code>BveEx_(version)_Setup.exe</code>を開き、画面の指示に従ってください。管理者権限は不要です。</li>
+              <li><strong>動作を確認します。</strong> BVEを起動し、BveEXのサンプルシナリオ（シンプルなサンプルで構いません）を開いてください。読み込み中にエラーが表示されても、完了までに消えることがあります。エラーが残らずシナリオが開ければ、BveEXの準備ができています。</li>
+            </ol>
+            <p class="doc-callout">BVE 5.8では、exeインストーラー版がBVE 5向けの追加作業を原則として自動で行います。BVE 6では動くのにBVE 5では動かない場合は、公式の<a href="https://bveex.okaoka-depot.com/download/bve5support/" target="_blank" rel="noopener">BVE 5サポートページ</a>の手順を試してください。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>2. ダウンロードして解凍</h3>
+            <p>このページのダウンロードパネルから<code>MVScenarioPlus.zip</code>を取得し、デスクトップなど分かりやすい場所で解凍してください。中にあるのは<code>MVScenarioPlus.dll</code>ひとつだけです。設定ファイルは含まれません。設定は初回起動時に自動で作られます（「メモ」を参照）。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>3. インストール</h3>
+            <ol class="doc-steps">
+              <li><strong>BVEを完全に閉じます。</strong></li>
+              <li><strong><code>MVScenarioPlus.dll</code>をBveEXのExtensionsフォルダにコピーします。</strong> 標準なら<code>C:\Users\Public\Documents\BveEX\2.0\Extensions</code>です。BveEXを別の場所に入れた場合は、対応する<code>BveEx\2.0\Extensions</code>フォルダを使ってください。</li>
+              <li><strong>BVEを起動し、メインウィンドウを右クリックして「MVScenarioPlus」を選びます。</strong>既定では、この方法で開きます。MVScenarioPlusを既定のシナリオウィンドウにする場合は、メインウィンドウを再度右クリックし、メニューの「MVScenarioPlus as default」をクリックしてください。BVEのシナリオを開く操作で、標準画面の代わりにこのウィンドウが開くようになります。</li>
+              <li><strong>初回は、上のパスボックスでシナリオフォルダを指定します</strong>（フォルダのアイコンから参照できます）。その後 <em>Refresh</em> を押してください。</li>
+            </ol>
+            <pre class="code-block">C:\Users\Public\Documents\BveEX\2.0\Extensions\MVScenarioPlus.dll</pre>
+            <p class="doc-warn">古いDLLを残したままにしないでください。<code>MVScenarioPlus.dll</code>や<code>.disabled</code>ファイル、名前を変えたバックアップがあれば先に消してください。同じ働きをする2つのDLLが一緒にあると競合します。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>4. 使い方</h3>
+            <ol class="doc-steps">
+              <li><strong>左側の路線カードをクリックします。</strong> そのシナリオが「Scenario (timetable)」のドロップダウンに表示されるので、使いたいダイヤを選んでください。</li>
+              <li><strong>バリアント：</strong> <em>Auto (random)</em> のままでBVE標準のランダム選択か、特定のバリアントマップファイルを選べます。</li>
+              <li><strong>車両一覧から任意の車両をクリックします</strong>（シナリオに書かれた車両に戻す場合は <em>デフォルトに戻す</em> を押します）。</li>
+              <li><strong>Startを押します。</strong></li>
+            </ol>
+            <p class="doc-warn">路線と車両は同じBVEバージョン同士で組み合わせてください。BVE 5.8の路線にBVE 6の車両を混ぜることや、BVE 6の路線にBVE 5.8の車両を混ぜることはできません。路線のBVEバージョンに合う車両を選んでください。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>メモ</h3>
+            <ul class="doc-list">
+              <li>設定ファイル（<code>MVScenarioPlus.ini</code>）は初回起動時にDLLの隣に自動で作られます。フォルダ、言語、eye-toggleの状態、覚えた車両の選択を保存します。消しても安全で、既定値で再生成されます。</li>
+              <li>ファイルがディスクに見つからない車両は一覧に表示されません。シナリオのおすすめ車両が見つからない場合は、その名前を示す警告が出ます。別の車両を選んでください。</li>
+              <li>変えたい文言がある場合は、<code>MVScenarioPlus.ini</code>の<code>Tr.en.*</code>、<code>Tr.ja.*</code>、<code>Tr.id.*</code>の行を編集してください。編集内容は保存されます。</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h3>トラブルシューティング</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>症状</th><th>対処</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>路線や車両が表示されない</td><td>上のパスボックスでシナリオフォルダを指定し（フォルダのアイコンから参照）、<em>Refresh</em>を押してください。ファイルが見つからない車両は一覧に表示されません。</td></tr>
+                  <tr><td>車両が見つからないという警告</td><td>シナリオのおすすめ車両がディスクに見つからず、警告にその名前が表示されています。一覧から別の車両を選んでください。</td></tr>
+                  <tr><td>MVScenarioPlusが表示されない</td><td>最新のBveEXが入っていて動作しているか、DLLが<code>Extensions</code>の直下（サブフォルダではない）に1つだけあるか確認してください。コピーする前にBVEを完全に閉じ、その後メインウィンドウを右クリックして「MVScenarioPlus」を選んでください。</td></tr>
+                  <tr><td>シナリオの様子がおかしい</td><td>DLLを外して標準画面でシナリオを開き直し、シナリオ側の問題かMVScenarioPlus側の問題か確かめてください。</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="doc-section">
+            <h3>アンインストール</h3>
+            <p>BVEを閉じて、Extensionsフォルダから<code>MVScenarioPlus.dll</code>を削除してください（任意で<code>MVScenarioPlus.ini</code>も）。標準のBVEシナリオ選択画面は今まで通り動作します。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>について</h3>
+            <p>MVScenarioPlus v1.0.0.0はMoltenVertexによるものです。サイトのコンテンツは&copy; 2026 MoltenVertexです。BveEXはautomatic9045氏によるもので、このダウンロードには含まれません。</p>
+          </section>
+        </div>
+
+        <!-- ══════════ INDONESIAN ══════════ -->
+        <div class="lang-panel" data-lang="id" lang="id">
+          <div class="doc-kicker">Blog / Download</div>
+          <h2>Pilih rute dan kereta sesukamu</h2>
+          <div class="doc-meta">
+            <span>10 Desember 2026</span>
+            <span>~5 menit baca</span>
+            <span class="badge blue">BVE 5.8</span>
+            <span class="badge blue">BVE 6</span>
+            <span class="badge teal">BveEX</span>
+          </div>
+          <p class="doc-lead">MVScenarioPlus itu ekstensi BveEX buat BVE Trainsim 5.8 dan 6 yang menggantikan jendela skenario bawaan dengan pemilih berbasis thumbnail. Pilih rute dan kereta secara bebas, nggak perlu edit file skenario. Nggak ada yang diubah di disk: file skenario, rute, dan kereta tetap seperti semula, dan pergantian kereta/rute cuma berlaku buat sesi itu saja.</p>
+
+          <section class="doc-section">
+            <h3>Yang dilakukan</h3>
+            <ul class="doc-list">
+              <li><strong>Rute dan kereta dipilih sendiri-sendiri.</strong> Pilih kereta apa pun buat skenario mana pun, tanpa edit file skenario.</li>
+              <li><strong>Kereta rekomendasi terpilih otomatis.</strong> Memilih rute otomatis memilih kereta rekomendasinya, dan kamu bisa menggantinya dengan kereta lain.</li>
+              <li><strong>Pemilih varian rute.</strong> Biarkan di <em>Auto</em> buat pilihan acak bawaan BVE, atau pilih file map tertentu buat skenario yang punya beberapa varian rute.</li>
+              <li><strong>Mode default opsional.</strong> Aktifkan &ldquo;MVScenarioPlus as default&rdquo; di menu klik kanan, dan aksi buka skenario di BVE membuka jendela ini sebagai pengganti yang bawaan.</li>
+              <li><strong>Tiga bahasa.</strong> Inggris, Jepang, dan Indonesia lewat tombol bendera di kanan atas. Teks UI bisa diedit di <code>MVScenarioPlus.ini</code>.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h3>Sebelum mulai</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Komponen</th><th>Kebutuhan</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>BVE Trainsim</td><td>5.8 atau 6.x</td></tr>
+                  <tr><td>BveEX</td><td>BveEX terbaru terpasang dan berfungsi (2.0 atau lebih baru)</td></tr>
+                  <tr><td>Setting</td><td>Cukup salin DLL-nya ke folder Extensions BveEX. File setting (<code>MVScenarioPlus.ini</code>) dibuat otomatis saat pertama kali dipakai.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="doc-callout">BveEX dibuat automatic9045 dan nggak ikut di unduhan ini. Kalau belum punya, ikuti tutorial BveEX di bagian berikutnya dari <a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">halaman download resmi BveEX</a>. Pasang rilisan terbarunya, lalu balik ke sini buat MVScenarioPlus.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>1. Pasang BveEX (khusus pertama kali)</h3>
+            <p>Lewati bagian ini kalau BveEX terbaru sudah terpasang dan berfungsi di PC kamu. Kalau belum:</p>
+            <ol class="doc-steps">
+              <li><strong>Buka <a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">halaman download resmi BveEX</a>.</strong> Ambil rilisan terbarunya. Versi exe installer yang direkomendasikan. Kalau halamannya bilang server sedang sibuk dan minta download langsung dari GitHub, pakai <a href="https://github.com/automatic9045/BveEX/releases/latest/" target="_blank" rel="noopener">rilisan terbaru di GitHub</a> sebagai gantinya.</li>
+              <li><strong>Jalankan installer-nya.</strong> Buka <code>BveEx_(version)_Setup.exe</code> yang sudah didownload dan ikuti petunjuk di layar. Hak administrator nggak diperlukan.</li>
+              <li><strong>Tes dulu.</strong> Jalankan BVE lalu buka skenario sampel BveEX (skenario sampel sederhana bisa dipakai). Error bisa muncul pas loading dan hilang sebelum loading selesai. Kalau skenarionya kebuka tanpa error yang tersisa, BveEX sudah siap.</li>
+            </ol>
+            <p class="doc-callout">Di BVE 5.8, exe installer biasanya menangani setup tambahan BVE 5 secara otomatis. Kalau BveEX jalan di BVE 6 tapi nggak di BVE 5, ikuti <a href="https://bveex.okaoka-depot.com/download/bve5support/" target="_blank" rel="noopener">halaman dukungan BVE 5</a> resminya.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>2. Unduh dan ekstrak</h3>
+            <p>Ambil <code>MVScenarioPlus.zip</code> dari panel di halaman ini, lalu ekstrak ke tempat yang gampang dicari, misalnya Desktop. Isinya cuma satu file, <code>MVScenarioPlus.dll</code>. Nggak ada file konfigurasi yang ikut. Settingnya dibuat otomatis saat pertama kali dipakai (lihat Catatan).</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>3. Pasang</h3>
+            <ol class="doc-steps">
+              <li><strong>Tutup BVE sepenuhnya.</strong></li>
+              <li><strong>Salin <code>MVScenarioPlus.dll</code> ke folder Extensions BveEX kamu.</strong> Kalau standarnya, lokasinya <code>C:\Users\Public\Documents\BveEX\2.0\Extensions</code>. Kalau BveEX dipasang di tempat lain, pakai folder <code>BveEx\2.0\Extensions</code> yang setara dari instalasi kamu.</li>
+              <li><strong>Jalankan BVE, klik kanan jendela utamanya, lalu pilih &ldquo;MVScenarioPlus&rdquo;.</strong> Secara default, begitulah cara membukanya. Untuk menjadikan MVScenarioPlus sebagai jendela skenario default, klik kanan lagi jendela utamanya lalu klik &ldquo;MVScenarioPlus as default&rdquo; di menunya. Aksi buka skenario di BVE lalu akan membuka jendela ini sebagai pengganti yang bawaan.</li>
+              <li><strong>Saat pertama kali, atur folder Scenarios kamu</strong> di kotak path di bagian atas (ikon folder buat browse), lalu tekan <em>Refresh</em>.</li>
+            </ol>
+            <pre class="code-block">C:\Users\Public\Documents\BveEX\2.0\Extensions\MVScenarioPlus.dll</pre>
+            <p class="doc-warn">Jangan biarkan dua versi bersamaan. Kalau masih ada <code>MVScenarioPlus.dll</code> lama, file <code>.disabled</code>, atau backup dengan nama lain, hapus dulu. Dua DLL dengan fungsi sama bakal bertabrakan.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>4. Cara pakai</h3>
+            <ol class="doc-steps">
+              <li><strong>Klik kartu rute di sebelah kiri.</strong> Skenarionya muncul di dropdown &ldquo;Scenario (timetable)&rdquo;, lalu pilih timetable yang kamu mau.</li>
+              <li><strong>Varian:</strong> biarkan di <em>Auto (random)</em> buat pilihan map acak bawaan BVE, atau pilih file map varian tertentu.</li>
+              <li><strong>Klik kereta mana pun di daftar Train</strong> (atau tekan <em>Default rute</em> buat balik ke kereta yang tertulis di file skenario).</li>
+              <li><strong>Tekan Start.</strong></li>
+            </ol>
+            <p class="doc-warn">Rute dan kereta harus dari versi BVE yang sama. Kamu nggak bisa mencampur rute BVE 5.8 dengan kereta BVE 6, atau rute BVE 6 dengan kereta BVE 5.8. Pilih kereta yang sesuai dengan versi BVE rutenya.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>Catatan</h3>
+            <ul class="doc-list">
+              <li>File setting (<code>MVScenarioPlus.ini</code>) dibuat otomatis di sebelah DLL saat pertama kali dipakai. Isinya folder kamu, bahasa, status eye-toggle, dan pilihan kereta yang diingat. Aman dihapus. Akan dibuat ulang dengan nilai default.</li>
+              <li>Kereta yang file-nya nggak ketemu di disk disembunyikan dari daftar kereta. Kalau kereta rekomendasi skenario hilang, ada peringatan yang menampilkan namanya. Tinggal pilih kereta lain.</li>
+              <li>Ketemu teks yang mau diganti? Edit baris <code>Tr.en.*</code>, <code>Tr.ja.*</code>, atau <code>Tr.id.*</code> di <code>MVScenarioPlus.ini</code>. Editan kamu tetap disimpan.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h3>Pemecahan masalah</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Gejala</th><th>Yang bisa dilakukan</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Nggak ada rute atau kereta yang muncul</td><td>Atur folder Scenarios kamu di kotak path di bagian atas (ikon folder buat browse), lalu tekan <em>Refresh</em>. Kereta yang file-nya nggak ketemu di disk disembunyikan dari daftar.</td></tr>
+                  <tr><td>Peringatan kereta hilang</td><td>Kereta rekomendasi skenario nggak ketemu di disk, dan peringatannya menampilkan namanya. Tinggal pilih kereta lain dari daftar.</td></tr>
+                  <tr><td>MVScenarioPlus nggak muncul</td><td>Pastikan BveEX terbaru terpasang dan berfungsi, DLL-nya langsung di dalam <code>Extensions</code> (bukan subfolder), dan cuma ada satu salinan. Tutup BVE sepenuhnya sebelum menyalinnya, lalu klik kanan jendela utama dan pilih &ldquo;MVScenarioPlus&rdquo;.</td></tr>
+                  <tr><td>Skenario terasa aneh</td><td>Coba lepas DLL-nya dan buka ulang skenarionya pakai jendela bawaan buat mastiin masalahnya dari skenario itu sendiri atau dari MVScenarioPlus.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="doc-section">
+            <h3>Copot pemasangan</h3>
+            <p>Tutup BVE lalu hapus <code>MVScenarioPlus.dll</code> dari folder Extensions (opsional juga <code>MVScenarioPlus.ini</code>). Jendela skenario bawaan BVE tetap berfungsi seperti biasa.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>Tentang</h3>
+            <p>MVScenarioPlus v1.0.0.0 dibuat MoltenVertex. Konten situs &copy; 2026 MoltenVertex. BveEX dibuat automatic9045 dan nggak ikut di unduhan ini.</p>
+          </section>
+        </div>
+
+      </article>
+
+      <aside class="doc-aside">
+        <div class="card download-card">
+          <div class="panel-header">
+            <span class="line-badge">Files</span>
+            <span class="panel-title">Downloads</span>
+          </div>
+
+          <div class="lang-panel" data-lang="en" lang="en">
+            <p class="dl-note">Version 1.0.0.0 &middot; BveEX extension</p>
+            <ul class="download-list">
+              <li><a href="downloads/MVScenarioPlus.zip" download><span class="file-type">ZIP</span><span><strong>MVScenarioPlus.zip</strong><small>Contains MVScenarioPlus.dll · BVE 5.8/6</small></span></a></li>
+            </ul>
+            <p class="dl-hash"><span class="hash-label">SHA-256 Checksum (ZIP)</span><code>b9853e88b441a59d90cdab6eb36838d76bc4f1348e577751c5186a25e1afd0eb</code></p>
+            <p class="dl-note">BveEX isn't included. Install the latest BveEX first (for BVE Trainsim 5.8 / 6), then copy the DLL into <code>C:\Users\Public\Documents\BveEX\2.0\Extensions</code> with BVE closed.</p>
+            <div class="donate-slot">
+              <script type="text/javascript" src="https://storage.sociabuzz.com/storage/js/main/buttononwebsite/index.min.js"></script>
+              <script>
+                sbBoW.draw('moltenvertex', 'U3VwcG9ydCBNZSE=', 'position-top-middle', '#ff9900', '#FFFFFF');
+                (function () {
+                  var slot = document.currentScript ? document.currentScript.closest('.donate-slot') : null;
+                  if (!slot) return;
+                  var tries = 0;
+                  (function grab() {
+                    var wrapper = slot.querySelector(':scope > #wrapperFloatingBtn');
+                    if (!wrapper) {
+                      wrapper = document.querySelector('#wrapperFloatingBtn:not([data-moved])');
+                    }
+                    if (wrapper) {
+                      wrapper.dataset.moved = '1';
+                      wrapper.style.position = 'static';
+                      wrapper.style.zIndex = 'auto';
+                      wrapper.style.width = 'auto';
+                      slot.appendChild(wrapper);
+                    } else if (tries++ < 40) {
+                      setTimeout(grab, 50);
+                    }
+                  })();
+                  /* Modal lives outside the card so it is never clipped and the close button stays clickable */
+                  slot.addEventListener('click', function (e) {
+                    if (e.target.closest('#btnModal')) {
+                      setTimeout(function () {
+                        ['sbModalOverlay', 'sbModal'].forEach(function (id) {
+                          var el = document.getElementById(id);
+                          if (el && el.parentElement !== document.body) document.body.appendChild(el);
+                        });
+                      }, 0);
+                    }
+                  });
+                })();
+              </script>
+            </div>
+          </div>
+
+          <div class="lang-panel" data-lang="jp" lang="ja">
+            <p class="dl-note">バージョン 1.0.0.0 &middot; BveEX拡張</p>
+            <ul class="download-list">
+              <li><a href="downloads/MVScenarioPlus.zip" download><span class="file-type">ZIP</span><span><strong>MVScenarioPlus.zip</strong><small>MVScenarioPlus.dll 入り · BVE 5.8/6</small></span></a></li>
+            </ul>
+            <p class="dl-hash"><span class="hash-label">SHA-256 チェックサム (ZIP)</span><code>b9853e88b441a59d90cdab6eb36838d76bc4f1348e577751c5186a25e1afd0eb</code></p>
+            <div class="donate-slot">
+              <script type="text/javascript" src="https://storage.sociabuzz.com/storage/js/main/buttononwebsite/index.min.js"></script>
+              <script>
+                sbBoW.draw('moltenvertex', '44K144Od44O844OI44GX44Gm44GP44Gg44GV44GE', 'position-top-middle', '#ff9900', '#FFFFFF');
+                (function () {
+                  var slot = document.currentScript ? document.currentScript.closest('.donate-slot') : null;
+                  if (!slot) return;
+                  var tries = 0;
+                  (function grab() {
+                    var wrapper = slot.querySelector(':scope > #wrapperFloatingBtn');
+                    if (!wrapper) {
+                      wrapper = document.querySelector('#wrapperFloatingBtn:not([data-moved])');
+                    }
+                    if (wrapper) {
+                      wrapper.dataset.moved = '1';
+                      wrapper.style.position = 'static';
+                      wrapper.style.zIndex = 'auto';
+                      wrapper.style.width = 'auto';
+                      slot.appendChild(wrapper);
+                    } else if (tries++ < 40) {
+                      setTimeout(grab, 50);
+                    }
+                  })();
+                  /* Modal lives outside the card so it is never clipped and the close button stays clickable */
+                  slot.addEventListener('click', function (e) {
+                    if (e.target.closest('#btnModal')) {
+                      setTimeout(function () {
+                        ['sbModalOverlay', 'sbModal'].forEach(function (id) {
+                          var el = document.getElementById(id);
+                          if (el && el.parentElement !== document.body) document.body.appendChild(el);
+                        });
+                      }, 0);
+                    }
+                  });
+                })();
+              </script>
+            </div>
+          </div>
+
+          <div class="lang-panel" data-lang="id" lang="id">
+            <p class="dl-note">Versi 1.0.0.0 &middot; Ekstensi BveEX</p>
+            <ul class="download-list">
+              <li><a href="downloads/MVScenarioPlus.zip" download><span class="file-type">ZIP</span><span><strong>MVScenarioPlus.zip</strong><small>Isinya MVScenarioPlus.dll · BVE 5.8/6</small></span></a></li>
+            </ul>
+            <p class="dl-hash"><span class="hash-label">SHA-256 Checksum (ZIP)</span><code>b9853e88b441a59d90cdab6eb36838d76bc4f1348e577751c5186a25e1afd0eb</code></p>
+            <p class="dl-note">BveEX nggak ikut. Pasang BveEX terbaru dulu (buat BVE Trainsim 5.8 / 6), lalu taruh DLL-nya di <code>C:\Users\Public\Documents\BveEX\2.0\Extensions</code> selagi BVE ditutup.</p>
+            <div class="donate-slot">
+              <script type="text/javascript" src="https://storage.sociabuzz.com/storage/js/main/buttononwebsite/index.min.js"></script>
+              <script>
+                sbBoW.draw('moltenvertex', 'RHVrdW5nIFNheWEh', 'position-top-middle', '#ff9900', '#FFFFFF');
+                (function () {
+                  var slot = document.currentScript ? document.currentScript.closest('.donate-slot') : null;
+                  if (!slot) return;
+                  var tries = 0;
+                  (function grab() {
+                    var wrapper = slot.querySelector(':scope > #wrapperFloatingBtn');
+                    if (!wrapper) {
+                      wrapper = document.querySelector('#wrapperFloatingBtn:not([data-moved])');
+                    }
+                    if (wrapper) {
+                      wrapper.dataset.moved = '1';
+                      wrapper.style.position = 'static';
+                      wrapper.style.zIndex = 'auto';
+                      wrapper.style.width = 'auto';
+                      slot.appendChild(wrapper);
+                    } else if (tries++ < 40) {
+                      setTimeout(grab, 50);
+                    }
+                  })();
+                  /* Modal lives outside the card so it is never clipped and the close button stays clickable */
+                  slot.addEventListener('click', function (e) {
+                    if (e.target.closest('#btnModal')) {
+                      setTimeout(function () {
+                        ['sbModalOverlay', 'sbModal'].forEach(function (id) {
+                          var el = document.getElementById(id);
+                          if (el && el.parentElement !== document.body) document.body.appendChild(el);
+                        });
+                      }, 0);
+                    }
+                  });
+                })();
+              </script>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <div class="statusbar">
+    <span>MVScenarioPlus v1.0.0.0</span>
+    <span>BVE Trainsim 5.8 / 6 &middot; Latest BveEX</span>
+    <span>MVScenarioPlus by MoltenVertex</span>
+    <span id="statusText" style="margin-left:auto">MoltenVertex</span>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var buttons = document.querySelectorAll('.lang-btn');
+      var langMap = { en: 'en', jp: 'ja', id: 'id' };
+
+      function applyLanguage(lang) {
+        if (!langMap[lang]) lang = 'en';
+        root.dataset.lang = lang;
+        root.lang = langMap[lang];
+        buttons.forEach(function (button) {
+          button.setAttribute('aria-pressed', button.dataset.lang === lang ? 'true' : 'false');
+        });
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          var lang = button.dataset.lang;
+          applyLanguage(lang);
+          try { localStorage.setItem('mv-lang', lang); } catch (e) { }
+        });
+      });
+
+      applyLanguage(root.dataset.lang || 'en');
+    })();
+  </script>
+
+</body>
+
+</html>

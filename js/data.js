@@ -103,6 +103,16 @@ const PROJECTS = [
     section: 'operational',
   },
   {
+    name: 'MVScenarioPlus',
+    href: './mvscenarioplus/',
+    description: 'Blog and download page for the MVScenarioPlus BveEX extension for BVE Trainsim 5.8 and 6: a thumbnail-based scenario selector that lets you pick route and train independently, in English, Japanese, and Indonesian.',
+    tech: 'HTML/Docs',
+    line: 'blue',
+    lineName: 'BLUE LINE',
+    platform: '9',
+    section: 'operational',
+  },
+  {
     name: 'ReShade for BVE 5/6',
     href: './reshade/',
     description: 'Blog and installation guide for adding ReShade post-processing to BVE Trainsim 5 and 6, in English, Japanese, and Indonesian.',
