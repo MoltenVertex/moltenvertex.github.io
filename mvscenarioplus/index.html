@@ -135,6 +135,7 @@
           <section class="doc-section">
             <h3>2. Download and unzip</h3>
             <p>Grab <code>MVScenarioPlus.zip</code> from the panel on this page and extract it somewhere easy to find, like your Desktop. Inside is a single file, <code>MVScenarioPlus.dll</code>. No config file is included. Settings are created automatically on first use (see Notes).</p>
+            <p class="doc-callout">If you unzip with Windows Explorer, unblock the ZIP first: right-click <code>MVScenarioPlus.zip</code> &rarr; Properties &rarr; tick <strong>Unblock</strong> (if shown) &rarr; OK, then extract. This stops Windows' downloaded-file mark from being copied onto the DLL, which otherwise makes .NET refuse to load it with &ldquo;Operation is not supported (0x80131515)&rdquo;. The same applies when updating &mdash; unblock the new ZIP before extracting it.</p>
           </section>
 
           <section class="doc-section">
@@ -192,6 +193,7 @@
                   <tr><td>No routes or trains shown</td><td>Set your Scenarios folder in the path box at the top (folder icon to browse), then press <em>Refresh</em>. Trains whose files aren't found on disk are hidden from the list.</td></tr>
                   <tr><td>Warning about a missing train</td><td>The scenario's recommended train wasn't found on disk, and the warning shows its name. Just pick another train from the list.</td></tr>
                   <tr><td>MVScenarioPlus doesn't appear</td><td>Make sure the latest BveEX is installed and working, the DLL sits directly in <code>Extensions</code> (not in a subfolder), and there's only one copy. Close BVE completely before copying it in, then right-click the main window and choose &ldquo;MVScenarioPlus&rdquo;.</td></tr>
+                  <tr><td>&ldquo;Could not load file or assembly &hellip; MVScenarioPlus.dll &hellip; Operation is not supported (0x80131515)&rdquo;</td><td>Windows' downloaded-file block was copied onto the DLL (common when unzipping with Windows Explorer), so .NET refuses to load it. Close BVE completely, right-click the installed <code>MVScenarioPlus.dll</code> &rarr; Properties &rarr; tick <strong>Unblock</strong> (if shown) &rarr; Apply, then start BVE again. For future updates, unblock the ZIP before extracting (see section 2).</td></tr>
                   <tr><td>Something looks off in a scenario</td><td>Take the DLL out and reload the scenario with the native window to see if the problem is with the scenario itself or with MVScenarioPlus.</td></tr>
                   <tr><td>MVScenarioPlus crashes or shows an error</td><td>An error log is created next to the DLL &mdash; <code>MVScenarioPlus.log</code> in the same Extensions folder (only errors are logged). Please attach that file when you report the problem.</td></tr>
                 </tbody>
@@ -275,6 +277,7 @@
           <section class="doc-section">
             <h3>2. ダウンロードして解凍</h3>
             <p>このページのダウンロードパネルから<code>MVScenarioPlus.zip</code>を取得し、デスクトップなど分かりやすい場所で解凍してください。中にあるのは<code>MVScenarioPlus.dll</code>ひとつだけです。設定ファイルは含まれません。設定は初回起動時に自動で作られます（「メモ」を参照）。</p>
+            <p class="doc-callout">Windowsのエクスプローラーで解凍する場合は、解凍前に<code>MVScenarioPlus.zip</code>を右クリック → プロパティ →（表示されれば）<strong>ブロックの解除</strong>にチェック → OKしてから解凍してください。これにより、ダウンロード元の安全マークがDLLに伝播し、.NETが「Operation is not supported (0x80131515)」として読み込みを拒否するのを防げます。更新時も、新しいZIPを解凍する前にブロック解除してください。</p>
           </section>
 
           <section class="doc-section">
@@ -332,6 +335,7 @@
                   <tr><td>路線や車両が表示されない</td><td>上のパスボックスでシナリオフォルダを指定し（フォルダのアイコンから参照）、<em>Refresh</em>を押してください。ファイルが見つからない車両は一覧に表示されません。</td></tr>
                   <tr><td>車両が見つからないという警告</td><td>シナリオのおすすめ車両がディスクに見つからず、警告にその名前が表示されています。一覧から別の車両を選んでください。</td></tr>
                   <tr><td>MVScenarioPlusが表示されない</td><td>最新のBveEXが入っていて動作しているか、DLLが<code>Extensions</code>の直下（サブフォルダではない）に1つだけあるか確認してください。コピーする前にBVEを完全に閉じ、その後メインウィンドウを右クリックして「MVScenarioPlus」を選んでください。</td></tr>
+                  <tr><td>「Could not load file or assembly … MVScenarioPlus.dll … Operation is not supported (0x80131515)」と表示され読み込めない</td><td>ダウンロードファイルのブロックマークがDLLに伝播し（Windowsのエクスプローラーで解凍した場合によくあります）、.NETが読み込みを拒否しています。BVEを完全に閉じ、Extensionsフォルダの<code>MVScenarioPlus.dll</code>を右クリック → プロパティ →（表示されれば）<strong>ブロックの解除</strong>にチェック → 適用してからBVEを起動し直してください。今後の更新時はZIPを解凍する前にブロック解除してください（セクション2参照）。</td></tr>
                   <tr><td>シナリオの様子がおかしい</td><td>DLLを外して標準画面でシナリオを開き直し、シナリオ側の問題かMVScenarioPlus側の問題か確かめてください。</td></tr>
                   <tr><td>MVScenarioPlusがクラッシュする／エラーが表示される</td><td>DLLの隣（同じExtensionsフォルダ）にエラーログ（<code>MVScenarioPlus.log</code>）が作成されます。記録されるのはエラーのみです。問題を報告するときはそのファイルを添えてください。</td></tr>
                 </tbody>
@@ -415,6 +419,7 @@
           <section class="doc-section">
             <h3>2. Unduh dan ekstrak</h3>
             <p>Ambil <code>MVScenarioPlus.zip</code> dari panel di halaman ini, lalu ekstrak ke tempat yang gampang dicari, misalnya Desktop. Isinya cuma satu file, <code>MVScenarioPlus.dll</code>. Nggak ada file konfigurasi yang ikut. Settingnya dibuat otomatis saat pertama kali dipakai (lihat Catatan).</p>
+            <p class="doc-callout">Kalau pakai Windows Explorer buat ekstrak, unblock ZIP-nya dulu: klik kanan <code>MVScenarioPlus.zip</code> &rarr; Properties &rarr; centang <strong>Unblock</strong> (kalau muncul) &rarr; OK, lalu ekstrak. Ini mencegah tanda file unduhan Windows ikut ke DLL, yang bikin .NET menolak memuatnya dengan &ldquo;Operation is not supported (0x80131515)&rdquo;. Berlaku juga waktu memperbarui &mdash; unblock ZIP barunya sebelum diekstrak.</p>
           </section>
 
           <section class="doc-section">
@@ -472,6 +477,7 @@
                   <tr><td>Nggak ada rute atau kereta yang muncul</td><td>Atur folder Scenarios kamu di kotak path di bagian atas (ikon folder buat browse), lalu tekan <em>Refresh</em>. Kereta yang file-nya nggak ketemu di disk disembunyikan dari daftar.</td></tr>
                   <tr><td>Peringatan kereta hilang</td><td>Kereta rekomendasi skenario nggak ketemu di disk, dan peringatannya menampilkan namanya. Tinggal pilih kereta lain dari daftar.</td></tr>
                   <tr><td>MVScenarioPlus nggak muncul</td><td>Pastikan BveEX terbaru terpasang dan berfungsi, DLL-nya langsung di dalam <code>Extensions</code> (bukan subfolder), dan cuma ada satu salinan. Tutup BVE sepenuhnya sebelum menyalinnya, lalu klik kanan jendela utama dan pilih &ldquo;MVScenarioPlus&rdquo;.</td></tr>
+                  <tr><td>Muncul &ldquo;Could not load file or assembly &hellip; MVScenarioPlus.dll &hellip; Operation is not supported (0x80131515)&rdquo; dan nggak bisa dimuat</td><td>Blokir file unduhan Windows ikut ke DLL (sering terjadi kalau ekstrak pakai Windows Explorer), jadi .NET menolak memuatnya. Tutup BVE sepenuhnya, klik kanan <code>MVScenarioPlus.dll</code> yang sudah terpasang &rarr; Properties &rarr; centang <strong>Unblock</strong> (kalau muncul) &rarr; Apply, lalu jalankan BVE lagi. Buat pembaruan berikutnya, unblock ZIP-nya sebelum diekstrak (lihat bagian 2).</td></tr>
                   <tr><td>Skenario terasa aneh</td><td>Coba lepas DLL-nya dan buka ulang skenarionya pakai jendela bawaan buat mastiin masalahnya dari skenario itu sendiri atau dari MVScenarioPlus.</td></tr>
                   <tr><td>MVScenarioPlus crash atau muncul error</td><td>Log error dibuat di sebelah DLL &mdash; <code>MVScenarioPlus.log</code> di folder Extensions yang sama (cuma error yang dicatat). Lampirkan file itu saat melaporkan masalah.</td></tr>
                 </tbody>
