@@ -75,7 +75,7 @@
           <div class="doc-kicker">Blog / Download</div>
           <h2>Pick your route and train, your way</h2>
           <div class="doc-meta">
-            <span>December 10, 2026</span>
+            <span>December 11, 2026</span>
             <span>~5 min read</span>
             <span class="badge blue">BVE 5.8</span>
             <span class="badge blue">BVE 6</span>
@@ -91,6 +91,16 @@
               <li><strong>Route variant selector.</strong> Leave it on <em>Auto</em> for BVE's default random pick, or choose a specific map file for scenarios that have several route variants.</li>
               <li><strong>Optional default mode.</strong> Turn on &ldquo;MVScenarioPlus as default&rdquo; in the right-click menu, and BVE's open-scenario action opens this window instead of the native one.</li>
               <li><strong>Three languages.</strong> English, Japanese, and Indonesian via the flag buttons at the top right. UI texts can be edited in <code>MVScenarioPlus.ini</code>.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h3>Changelog (v1.2.0.0)</h3>
+            <ul class="doc-list">
+              <li><strong>Fuzzy search.</strong> The Route and Train search boxes now match partially and by character order, best matches first (for example, typing &ldquo;ksei&rdquo; finds Keisei). Japanese input works too: full-width/half-width kana, katakana/hiragana equivalence, and romaji queries matching kana titles.</li>
+              <li><strong>Much faster first scan and Refresh.</strong> Folders are now scanned in parallel, so big scenario libraries load in a fraction of the previous time.</li>
+              <li><strong>Error log.</strong> If MVScenarioPlus crashes or hits an error, an error log (<code>MVScenarioPlus.log</code>) is created next to the DLL in the same Extensions folder. Only errors are logged &mdash; please attach that file when reporting a problem.</li>
+              <li><strong>Safer launch temp files.</strong> Temp scenario files used for route/train mixing are cleaned up to the Recycle Bin (recoverable), and leftovers from a force-closed BVE are hidden and cleaned on the next scan.</li>
             </ul>
           </section>
 
@@ -140,6 +150,18 @@
           </section>
 
           <section class="doc-section">
+            <h3>Updating MVScenarioPlus</h3>
+            <p>Updating is just replacing the old file with the new one:</p>
+            <ol class="doc-steps">
+              <li><strong>Close BVE completely.</strong></li>
+              <li><strong>Download and unzip the new version</strong> (section 2 above).</li>
+              <li><strong>Replace the old <code>MVScenarioPlus.dll</code></strong> in your Extensions folder with the new one (overwrite it).</li>
+              <li><strong>Start BVE as usual.</strong> That's it &mdash; no reinstall needed.</li>
+            </ol>
+            <p class="doc-callout">Your <code>MVScenarioPlus.ini</code> stays untouched, so your folder, language, remembered train choices, and text edits are kept. Only replace the DLL.</p>
+          </section>
+
+          <section class="doc-section">
             <h3>4. How to use</h3>
             <ol class="doc-steps">
               <li><strong>Click a route card on the left.</strong> Its scenarios appear in the &ldquo;Scenario (timetable)&rdquo; dropdown, then pick the timetable you want.</li>
@@ -171,6 +193,7 @@
                   <tr><td>Warning about a missing train</td><td>The scenario's recommended train wasn't found on disk, and the warning shows its name. Just pick another train from the list.</td></tr>
                   <tr><td>MVScenarioPlus doesn't appear</td><td>Make sure the latest BveEX is installed and working, the DLL sits directly in <code>Extensions</code> (not in a subfolder), and there's only one copy. Close BVE completely before copying it in, then right-click the main window and choose &ldquo;MVScenarioPlus&rdquo;.</td></tr>
                   <tr><td>Something looks off in a scenario</td><td>Take the DLL out and reload the scenario with the native window to see if the problem is with the scenario itself or with MVScenarioPlus.</td></tr>
+                  <tr><td>MVScenarioPlus crashes or shows an error</td><td>An error log is created next to the DLL &mdash; <code>MVScenarioPlus.log</code> in the same Extensions folder (only errors are logged). Please attach that file when you report the problem.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -183,7 +206,7 @@
 
           <section class="doc-section">
             <h3>About</h3>
-            <p>MVScenarioPlus v1.1.0.0 is made by MoltenVertex. Website content &copy; 2026 MoltenVertex. BveEX is by automatic9045 and isn't included in this download.</p>
+            <p>MVScenarioPlus v1.2.0.0 is made by MoltenVertex. Website content &copy; 2026 MoltenVertex. BveEX is by automatic9045 and isn't included in this download.</p>
           </section>
         </div>
 
@@ -192,7 +215,7 @@
           <div class="doc-kicker">ブログ / ダウンロード</div>
           <h2>路線と車両を、好きに組み合わせて</h2>
           <div class="doc-meta">
-            <span>2026年12月10日</span>
+            <span>2026年12月11日</span>
             <span>約5分</span>
             <span class="badge blue">BVE 5.8</span>
             <span class="badge blue">BVE 6</span>
@@ -208,6 +231,16 @@
               <li><strong>路線バリアントセレクター。</strong> <em>Auto</em> のままでBVE標準のランダム選択か、複数の路線バリアントを持つシナリオでは特定のマップファイルを選べます。</li>
               <li><strong>既定にするモード（任意）。</strong>右クリックメニューの「MVScenarioPlus as default」を有効にすると、BVEのシナリオを開く操作で標準画面の代わりにこのウィンドウが開きます。</li>
               <li><strong>3言語対応。</strong> 右上の旗ボタンで英語・日本語・インドネシア語を切り替えられます。UIの文言は<code>MVScenarioPlus.ini</code>で編集できます。</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h3>変更履歴（v1.2.0.0）</h3>
+            <ul class="doc-list">
+              <li><strong>あいまい検索（ファジー検索）。</strong>路線と車両の検索ボックスが部分一致・文字順一致に対応し、一致度の高い候補を上に表示します（例：「ksei」でKeiseiが見つかります）。全角・半角カナ、片仮名⇔ひらがなの等価変換、ローマ字入力でかなのタイトルに一致する機能など、日本語入力にも対応しています。</li>
+              <li><strong>初回スキャンと更新（Refresh）の高速化。</strong>フォルダを並列にスキャンするようになり、大きなシナリオライブラリでも以前の何分の一かの時間で読み込めます。</li>
+              <li><strong>エラーログ。</strong>MVScenarioPlusでエラーやクラッシュが発生すると、DLLの隣（同じExtensionsフォルダ）にエラーログ（<code>MVScenarioPlus.log</code>）が作成されます。記録されるのはエラーのみです。問題を報告するときはそのファイルを添えてください。</li>
+              <li><strong>一時ファイルの後処理を安全に。</strong>路線・車両の入れ替えに使う一時シナリオファイルはゴミ箱へ移動されます（復元可能）。強制終了したBVEの残骸も、次回のスキャンで一覧から隠されて整理されます。</li>
             </ul>
           </section>
 
@@ -257,6 +290,18 @@
           </section>
 
           <section class="doc-section">
+            <h3>MVScenarioPlusを更新する</h3>
+            <p>アップデートは、古いファイルを新しいものに置き換えるだけです：</p>
+            <ol class="doc-steps">
+              <li><strong>BVEを完全に閉じます。</strong></li>
+              <li><strong>新しいバージョンをダウンロードして解凍します</strong>（上のセクション2）。</li>
+              <li><strong>Extensionsフォルダの古い<code>MVScenarioPlus.dll</code>を新しいものに置き換えます</strong>（上書きしてください）。</li>
+              <li><strong>BVEをいつも通り起動します。</strong>これだけです。再インストールは不要です。</li>
+            </ol>
+            <p class="doc-callout"><code>MVScenarioPlus.ini</code>はそのまま残ります。フォルダ、言語、覚えた車両の選択、編集した文言は保持されます。置き換えるのはDLLだけです。</p>
+          </section>
+
+          <section class="doc-section">
             <h3>4. 使い方</h3>
             <ol class="doc-steps">
               <li><strong>左側の路線カードをクリックします。</strong> そのシナリオが「Scenario (timetable)」のドロップダウンに表示されるので、使いたいダイヤを選んでください。</li>
@@ -288,6 +333,7 @@
                   <tr><td>車両が見つからないという警告</td><td>シナリオのおすすめ車両がディスクに見つからず、警告にその名前が表示されています。一覧から別の車両を選んでください。</td></tr>
                   <tr><td>MVScenarioPlusが表示されない</td><td>最新のBveEXが入っていて動作しているか、DLLが<code>Extensions</code>の直下（サブフォルダではない）に1つだけあるか確認してください。コピーする前にBVEを完全に閉じ、その後メインウィンドウを右クリックして「MVScenarioPlus」を選んでください。</td></tr>
                   <tr><td>シナリオの様子がおかしい</td><td>DLLを外して標準画面でシナリオを開き直し、シナリオ側の問題かMVScenarioPlus側の問題か確かめてください。</td></tr>
+                  <tr><td>MVScenarioPlusがクラッシュする／エラーが表示される</td><td>DLLの隣（同じExtensionsフォルダ）にエラーログ（<code>MVScenarioPlus.log</code>）が作成されます。記録されるのはエラーのみです。問題を報告するときはそのファイルを添えてください。</td></tr>
                 </tbody>
               </table>
             </div>
@@ -300,7 +346,7 @@
 
           <section class="doc-section">
             <h3>について</h3>
-            <p>MVScenarioPlus v1.1.0.0はMoltenVertexによるものです。サイトのコンテンツは&copy; 2026 MoltenVertexです。BveEXはautomatic9045氏によるもので、このダウンロードには含まれません。</p>
+            <p>MVScenarioPlus v1.2.0.0はMoltenVertexによるものです。サイトのコンテンツは&copy; 2026 MoltenVertexです。BveEXはautomatic9045氏によるもので、このダウンロードには含まれません。</p>
           </section>
         </div>
 
@@ -309,7 +355,7 @@
           <div class="doc-kicker">Blog / Download</div>
           <h2>Pilih rute dan kereta sesukamu</h2>
           <div class="doc-meta">
-            <span>10 Desember 2026</span>
+            <span>11 Desember 2026</span>
             <span>~5 menit baca</span>
             <span class="badge blue">BVE 5.8</span>
             <span class="badge blue">BVE 6</span>
@@ -325,6 +371,16 @@
               <li><strong>Pemilih varian rute.</strong> Biarkan di <em>Auto</em> buat pilihan acak bawaan BVE, atau pilih file map tertentu buat skenario yang punya beberapa varian rute.</li>
               <li><strong>Mode default opsional.</strong> Aktifkan &ldquo;MVScenarioPlus as default&rdquo; di menu klik kanan, dan aksi buka skenario di BVE membuka jendela ini sebagai pengganti yang bawaan.</li>
               <li><strong>Tiga bahasa.</strong> Inggris, Jepang, dan Indonesia lewat tombol bendera di kanan atas. Teks UI bisa diedit di <code>MVScenarioPlus.ini</code>.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h3>Catatan perubahan (v1.2.0.0)</h3>
+            <ul class="doc-list">
+              <li><strong>Pencarian fuzzy.</strong> Kotak pencarian Route dan Train sekarang cocok sebagian dan berdasarkan urutan karakter, dengan hasil terbaik di atas (misalnya mengetik &ldquo;ksei&rdquo; menemukan Keisei). Input Jepang juga didukung: kana full-width/half-width, kesetaraan katakana/hiragana, dan query romaji yang cocok dengan judul kana.</li>
+              <li><strong>Scan pertama dan Refresh jauh lebih cepat.</strong> Folder sekarang dipindai secara paralel, jadi pustaka skenario yang besar termuat dalam waktu yang jauh lebih singkat.</li>
+              <li><strong>Log error.</strong> Kalau MVScenarioPlus error atau crash, file log error (<code>MVScenarioPlus.log</code>) dibuat di sebelah DLL di folder Extensions yang sama. Cuma error yang dicatat &mdash; lampirkan file itu saat melaporkan masalah.</li>
+              <li><strong>File temp peluncuran lebih aman.</strong> File skenario temp buat mencampur rute/kereta dibersihkan ke Recycle Bin (bisa dipulihkan), dan sisa dari BVE yang ditutup paksa disembunyikan dan dibersihkan saat scan berikutnya.</li>
             </ul>
           </section>
 
@@ -374,6 +430,18 @@
           </section>
 
           <section class="doc-section">
+            <h3>Memperbarui MVScenarioPlus</h3>
+            <p>Memperbarui itu cukup mengganti file lama dengan yang baru:</p>
+            <ol class="doc-steps">
+              <li><strong>Tutup BVE sepenuhnya.</strong></li>
+              <li><strong>Unduh dan ekstrak versi barunya</strong> (bagian 2 di atas).</li>
+              <li><strong>Ganti <code>MVScenarioPlus.dll</code> lama</strong> di folder Extensions kamu dengan yang baru (timpah saja).</li>
+              <li><strong>Jalankan BVE seperti biasa.</strong> Selesai &mdash; nggak perlu instal ulang.</li>
+            </ol>
+            <p class="doc-callout"><code>MVScenarioPlus.ini</code> kamu tetap utuh, jadi folder, bahasa, pilihan kereta yang diingat, dan editan teks tetap tersimpan. Cukup ganti DLL-nya saja.</p>
+          </section>
+
+          <section class="doc-section">
             <h3>4. Cara pakai</h3>
             <ol class="doc-steps">
               <li><strong>Klik kartu rute di sebelah kiri.</strong> Skenarionya muncul di dropdown &ldquo;Scenario (timetable)&rdquo;, lalu pilih timetable yang kamu mau.</li>
@@ -405,6 +473,7 @@
                   <tr><td>Peringatan kereta hilang</td><td>Kereta rekomendasi skenario nggak ketemu di disk, dan peringatannya menampilkan namanya. Tinggal pilih kereta lain dari daftar.</td></tr>
                   <tr><td>MVScenarioPlus nggak muncul</td><td>Pastikan BveEX terbaru terpasang dan berfungsi, DLL-nya langsung di dalam <code>Extensions</code> (bukan subfolder), dan cuma ada satu salinan. Tutup BVE sepenuhnya sebelum menyalinnya, lalu klik kanan jendela utama dan pilih &ldquo;MVScenarioPlus&rdquo;.</td></tr>
                   <tr><td>Skenario terasa aneh</td><td>Coba lepas DLL-nya dan buka ulang skenarionya pakai jendela bawaan buat mastiin masalahnya dari skenario itu sendiri atau dari MVScenarioPlus.</td></tr>
+                  <tr><td>MVScenarioPlus crash atau muncul error</td><td>Log error dibuat di sebelah DLL &mdash; <code>MVScenarioPlus.log</code> di folder Extensions yang sama (cuma error yang dicatat). Lampirkan file itu saat melaporkan masalah.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -417,7 +486,7 @@
 
           <section class="doc-section">
             <h3>Tentang</h3>
-            <p>MVScenarioPlus v1.1.0.0 dibuat MoltenVertex. Konten situs &copy; 2026 MoltenVertex. BveEX dibuat automatic9045 dan nggak ikut di unduhan ini.</p>
+            <p>MVScenarioPlus v1.2.0.0 dibuat MoltenVertex. Konten situs &copy; 2026 MoltenVertex. BveEX dibuat automatic9045 dan nggak ikut di unduhan ini.</p>
           </section>
         </div>
 
@@ -431,11 +500,11 @@
           </div>
 
           <div class="lang-panel" data-lang="en" lang="en">
-            <p class="dl-note">Version 1.1.0.0 &middot; BveEX extension</p>
+            <p class="dl-note">Version 1.2.0.0 &middot; BveEX extension</p>
             <ul class="download-list">
               <li><a href="downloads/MVScenarioPlus.zip" download><span class="file-type">ZIP</span><span><strong>MVScenarioPlus.zip</strong><small>Contains MVScenarioPlus.dll · BVE 5.8/6</small></span></a></li>
             </ul>
-            <p class="dl-hash"><span class="hash-label">SHA-256 Checksum (ZIP)</span><code>97fb88363a0f9ee132eb261dfb57cf8aa7fec542441a01e7ef27785a8e5bb026</code></p>
+            <p class="dl-hash"><span class="hash-label">SHA-256 Checksum (ZIP)</span><code>9344384211e80a2b74fbf9176ad2b6ce6878f0a25910a8f41896ccf96b855159</code></p>
             <p class="dl-note">BveEX isn't included. Install the latest BveEX first (for BVE Trainsim 5.8 / 6), then copy the DLL into <code>C:\Users\Public\Documents\BveEX\2.0\Extensions</code> with BVE closed.</p>
             <div class="donate-slot">
               <script type="text/javascript" src="https://storage.sociabuzz.com/storage/js/main/buttononwebsite/index.min.js"></script>
@@ -477,11 +546,11 @@
           </div>
 
           <div class="lang-panel" data-lang="jp" lang="ja">
-            <p class="dl-note">バージョン 1.1.0.0 &middot; BveEX拡張</p>
+            <p class="dl-note">バージョン 1.2.0.0 &middot; BveEX拡張</p>
             <ul class="download-list">
               <li><a href="downloads/MVScenarioPlus.zip" download><span class="file-type">ZIP</span><span><strong>MVScenarioPlus.zip</strong><small>MVScenarioPlus.dll 入り · BVE 5.8/6</small></span></a></li>
             </ul>
-            <p class="dl-hash"><span class="hash-label">SHA-256 チェックサム (ZIP)</span><code>97fb88363a0f9ee132eb261dfb57cf8aa7fec542441a01e7ef27785a8e5bb026</code></p>
+            <p class="dl-hash"><span class="hash-label">SHA-256 チェックサム (ZIP)</span><code>9344384211e80a2b74fbf9176ad2b6ce6878f0a25910a8f41896ccf96b855159</code></p>
             <div class="donate-slot">
               <script type="text/javascript" src="https://storage.sociabuzz.com/storage/js/main/buttononwebsite/index.min.js"></script>
               <script>
@@ -522,11 +591,11 @@
           </div>
 
           <div class="lang-panel" data-lang="id" lang="id">
-            <p class="dl-note">Versi 1.1.0.0 &middot; Ekstensi BveEX</p>
+            <p class="dl-note">Versi 1.2.0.0 &middot; Ekstensi BveEX</p>
             <ul class="download-list">
               <li><a href="downloads/MVScenarioPlus.zip" download><span class="file-type">ZIP</span><span><strong>MVScenarioPlus.zip</strong><small>Isinya MVScenarioPlus.dll · BVE 5.8/6</small></span></a></li>
             </ul>
-            <p class="dl-hash"><span class="hash-label">SHA-256 Checksum (ZIP)</span><code>97fb88363a0f9ee132eb261dfb57cf8aa7fec542441a01e7ef27785a8e5bb026</code></p>
+            <p class="dl-hash"><span class="hash-label">SHA-256 Checksum (ZIP)</span><code>9344384211e80a2b74fbf9176ad2b6ce6878f0a25910a8f41896ccf96b855159</code></p>
             <p class="dl-note">BveEX nggak ikut. Pasang BveEX terbaru dulu (buat BVE Trainsim 5.8 / 6), lalu taruh DLL-nya di <code>C:\Users\Public\Documents\BveEX\2.0\Extensions</code> selagi BVE ditutup.</p>
             <div class="donate-slot">
               <script type="text/javascript" src="https://storage.sociabuzz.com/storage/js/main/buttononwebsite/index.min.js"></script>
@@ -573,7 +642,7 @@
   </main>
 
   <div class="statusbar">
-    <span>MVScenarioPlus v1.1.0.0</span>
+    <span>MVScenarioPlus v1.2.0.0</span>
     <span>BVE Trainsim 5.8 / 6 &middot; Latest BveEX</span>
     <span>MVScenarioPlus by MoltenVertex</span>
     <span id="statusText" style="margin-left:auto">MoltenVertex</span>
