@@ -95,11 +95,21 @@ const PROJECTS = [
   {
     name: 'MVquickload',
     href: './mvquickload/',
-    description: 'Blog and download page for the MVquickload BveEX extension that speeds up BVE Trainsim 5/6 route loading, in English, Japanese, and Indonesian.',
+    description: 'Blog and download page for the MVquickload BveEX extension that speeds up BVE Trainsim 5/6 route loading and lowers RAM use, in English, Japanese, and Indonesian.',
     tech: 'HTML/Docs',
     line: 'green',
     lineName: 'GREEN LINE',
     platform: '8',
+    section: 'operational',
+  },
+  {
+    name: 'MVMiniMemory',
+    href: './mvminimemory/',
+    description: 'Blog and download page for the MVMiniMemory BveEX extension that helps BVE Trainsim 5/6 routes use less memory without changing how they look, in English, Japanese, and Indonesian.',
+    tech: 'HTML/Docs',
+    line: 'teal',
+    lineName: 'TEAL LINE',
+    platform: '10',
     section: 'operational',
   },
   {

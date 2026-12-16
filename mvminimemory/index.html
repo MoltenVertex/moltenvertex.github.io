@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MVMiniMemory: Lower RAM use for BVE Trainsim 5/6</title>
+  <meta name="description" content="MVMiniMemory is a BveEX extension that helps BVE Trainsim 5 and 6 routes use less RAM and graphics memory. Download the DLL and drop it into the BveEX Extensions folder.">
+  <meta name="theme-color" content="#f0f0f0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MVMiniMemory: Lower RAM use for BVE Trainsim 5/6">
+  <meta property="og:description" content="One DLL, no config needed: lighter memory use for BVE 5 and 6 routes. Guide in English, Japanese, and Indonesian.">
+  <meta property="og:url" content="https://moltenvertex.github.io/mvminimemory/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300A7A7'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='24' font-weight='900' fill='%23ffffff' text-anchor='middle'%3EMV%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var supported = ['en', 'jp', 'id'];
+      var saved = null;
+      try { saved = localStorage.getItem('mv-lang'); } catch (e) { }
+      if (supported.indexOf(saved) === -1) {
+        var nav = (navigator.language || 'en').toLowerCase();
+        saved = nav.indexOf('ja') === 0 ? 'jp' : nav.indexOf('id') === 0 ? 'id' : 'en';
+      }
+      document.documentElement.dataset.lang = saved;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/editors.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../js/theme.js"></script>
+</head>
+
+<body class="cab-theme doc-page">
+
+  <div class="top-bar">
+    <a href="../index.html" class="back-station-chip">&#8592; Station</a>
+    <span>MVMiniMemory</span>
+    <span class="meta">Blog / Download</span>
+  </div>
+
+  <div class="name-board">
+    <div class="station-medallion">
+      <span class="letter">M</span>
+      <span class="number">10</span>
+    </div>
+    <div class="title-group">
+      <h1>MVMiniMemory</h1>
+      <div class="subtitle">Lighter memory use for BVE Trainsim 5/6 routes</div>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="btn lang-btn" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="btn lang-btn" data-lang="jp" aria-pressed="false">JP</button>
+      <button type="button" class="btn lang-btn" data-lang="id" aria-pressed="false">ID</button>
+    </div>
+  </div>
+
+  <div class="direction-bar">
+    <span class="line-stripe"></span>
+    <span class="arrow">&#8594;</span>
+    <span class="label">Article</span>
+    <span class="dest">Lower memory use &middot; BVE Trainsim 5/6 &middot; BveEX extension</span>
+  </div>
+
+  <main class="doc-main">
+    <div class="doc-shell">
+
+      <article class="card doc-article">
+
+        <!-- ══════════ ENGLISH ══════════ -->
+        <div class="lang-panel" data-lang="en" lang="en">
+          <div class="doc-kicker">Blog / Download</div>
+          <h2>Make BVE routes use less memory</h2>
+          <div class="doc-meta">
+            <span>December 16, 2026</span>
+            <span>~4 min read</span>
+            <span class="badge green">BVE 5</span>
+            <span class="badge green">BVE 6</span>
+            <span class="badge teal">BveEX</span>
+          </div>
+          <p class="doc-lead">MVMiniMemory is a small BveEX extension that helps a route take up less memory while you play. Heavy routes with lots of images can eat several gigabytes of RAM and graphics memory, which makes the game slow down or run out of memory. MVMiniMemory makes those images lighter in the background, without changing how your route looks. Download one DLL, drop it into the BveEX Extensions folder, and you're done.</p>
+
+          <section class="doc-section">
+            <h3>What it does</h3>
+            <ul class="doc-list">
+              <li>While BVE loads a route, it quietly makes the route's images lighter in the background.</li>
+              <li>It checks every image first. If making it lighter would make it look noticeably worse, the original is kept.</li>
+              <li>The cab is checked extra carefully, so gauges and panels stay sharp.</li>
+              <li>Anything it can't handle is passed straight to BVE as usual, so nothing goes missing.</li>
+              <li>It doesn't touch the route's objects, layout, or how things are drawn. Your route looks the same.</li>
+              <li>Its work is remembered, so opening the same route again is faster.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h3>Before you start</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Component</th><th>Requirement</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>BVE Trainsim</td><td>5.x (tested on 5.8) or 6.x</td></tr>
+                  <tr><td>BveEX</td><td>2.0 or newer, already installed</td></tr>
+                  <tr><td>.NET Framework</td><td>4.8, already on Windows 10 and 11</td></tr>
+                  <tr><td>Setup</td><td>No config needed. BveEX picks it up automatically.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="doc-callout">BveEX is made by automatic9045 and isn't included here. If you don't have it yet, follow the BveEX tutorial in the next section using the <a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">official BveEX download page</a>. Install the latest release first, then open BVE once so BveEX can create its folders.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>1. Install BveEX (first time only)</h3>
+            <p>Skip this section if the latest BveEX already works on your PC. Otherwise:</p>
+            <ol class="doc-steps">
+              <li><strong>Open the <a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">official BveEX download page</a>.</strong> Get the latest release. The exe installer version is recommended. If the page says the server is busy and asks you to download from GitHub directly, use the <a href="https://github.com/automatic9045/BveEX/releases/latest/" target="_blank" rel="noopener">latest GitHub release</a> instead.</li>
+              <li><strong>Run the installer.</strong> Open the downloaded <code>BveEx_(version)_Setup.exe</code> and follow the on-screen instructions. Administrator rights are not needed.</li>
+              <li><strong>Test it.</strong> Start BVE and open a BveEX sample scenario (the simple sample scenario works). An error can appear while loading and disappear before loading finishes. If the scenario opens with no remaining errors, BveEX is ready.</li>
+            </ol>
+            <p class="doc-callout">On BVE 5.8, the exe installer normally handles the extra BVE 5 setup automatically. If BveEX works in BVE 6 but not in BVE 5, follow the official <a href="https://bveex.okaoka-depot.com/download/bve5support/" target="_blank" rel="noopener">BVE 5 support page</a>.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>2. Download and unzip</h3>
+            <p>Grab <code>MVMiniMemory.zip</code> from the panel on this page and extract it somewhere easy to find, like your Desktop. Inside is a single file, <code>MVMiniMemory.dll</code>. There's no config file to set up; the defaults already do the right thing.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>3. Put it in place</h3>
+            <ol class="doc-steps">
+              <li><strong>Close BVE first.</strong> You can't replace a DLL while BVE is using it.</li>
+              <li><strong>Open the BveEX Extensions folder.</strong> With a standard install it's <code>C:\Users\Public\Documents\BveEx\2.0\Extensions</code>.</li>
+              <li><strong>Paste the DLL in there.</strong> That's it. If you use MVquickload too, both DLLs live side by side.</li>
+              <li><strong>Start BVE and open a route.</strong> MVMiniMemory works quietly in the background. It can also be switched on and off from BVE's extension version dialog.</li>
+            </ol>
+            <pre class="code-block">C:\Users\Public\Documents\BveEx\2.0\Extensions\
+   MVMiniMemory.dll
+   MVQuickLoad.dll   (optional, recommended)</pre>
+            <p class="doc-warn">Don't leave two versions in the folder. If you still have an older <code>MVMiniMemory.dll</code>, a <code>.disabled</code> file, or a renamed backup, remove it first. Two copies doing the same job will clash.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>4. See if it helped</h3>
+            <p>The first time you open a route, loading can take a little longer while the images are prepared. After that they're remembered, so repeat loads are fast. Compare Task Manager memory for the BVE process with and without the DLL on a route with lots of images; the drop should be obvious. This build is deliberately silent, so don't expect a log file.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>5. Optional settings</h3>
+            <p>You don't need a config file. If you want to tune something, create <code>MVMiniMemory.ini</code> next to the DLL with any of these keys:</p>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Key</th><th>Default</th><th>What it does</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>Enabled</code></td><td>true</td><td>Master switch for the extension.</td></tr>
+                  <tr><td><code>ExcludeContains</code></td><td>(empty)</td><td>Semicolon-separated path fragments for files you never want touched.</td></tr>
+                  <tr><td><code>FreeTextureMemoryAfterLoading</code></td><td>true</td><td>Hand memory back to Windows once loading finishes.</td></tr>
+                  <tr><td><code>FreeTextureMemoryAtStations</code></td><td>true</td><td>Do the same while stopped at a station for a while.</td></tr>
+                  <tr><td><code>ReduceRamUsage</code></td><td>true</td><td>Release idle memory after loading.</td></tr>
+                  <tr><td><code>ReduceRamUsageAtStations</code></td><td>true</td><td>Release idle memory during long station stops.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Switches take exactly <code>true</code> or <code>false</code>. Invalid values are ignored and the default is kept.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>Pairs with MVquickload</h3>
+            <p>MVMiniMemory works on its own, but it's better with <a href="../mvquickload/">MVquickload</a>. MVquickload makes loading faster; MVMiniMemory makes the loaded route use less memory. Install both for the best result. They detect each other automatically, whatever order they load in.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>Troubleshooting</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Symptom</th><th>What to do</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>An image looks worse than before</td><td>Add part of that file's path to <code>ExcludeContains</code> so it is left alone, or raise <code>MinPsnr</code> for a stricter quality check.</td></tr>
+                  <tr><td>First load is slower</td><td>Expected the first time. Later loads are faster.</td></tr>
+                  <tr><td>No memory difference</td><td>The route may have few images, or they may already be compressed. Try a route with lots of images.</td></tr>
+                  <tr><td>BVE won't start</td><td>Make sure BveEX 2.0+ and .NET Framework 4.8 are installed, and that there's only one MVMiniMemory DLL in Extensions.</td></tr>
+                  <tr><td>Something looks off in a route</td><td>Take the DLL out and reload to see if the problem is with the route itself.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="doc-section">
+            <h3>No warranty or support</h3>
+            <p class="doc-warn">MVMiniMemory is provided as is. There is no warranty of any kind. Bugs, errors, crashes, or compatibility problems may happen while you use it, so please use it with that in mind and at your own risk. Support is not provided, and fixes are not promised.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>About</h3>
+            <p>MVMiniMemory v2.0.0.0 is made by MoltenVertex. Website content &copy; 2026 MoltenVertex. BveEX is by automatic9045 and isn't included in this download.</p>
+          </section>
+        </div>
+
+        <!-- ══════════ JAPANESE ══════════ -->
+        <div class="lang-panel" data-lang="jp" lang="ja">
+          <div class="doc-kicker">ブログ / ダウンロード</div>
+          <h2>BVEの路線を、もっと少ないメモリで</h2>
+          <div class="doc-meta">
+            <span>2026年12月16日</span>
+            <span>約4分</span>
+            <span class="badge green">BVE 5</span>
+            <span class="badge green">BVE 6</span>
+            <span class="badge teal">BveEX</span>
+          </div>
+          <p class="doc-lead">MVMiniMemoryは、路線を動かすときに使うメモリを減らしてくれる小さなBveEX拡張です。画像の多い重い路線はRAMやビデオメモリを何GBも使うことがあり、動作が重くなったりメモリ不足になったりします。MVMiniMemoryは見た目を変えずに、裏で画像を軽くします。DLLをExtensionsフォルダに入れるだけで完了です。</p>
+
+          <section class="doc-section">
+            <h3>できること</h3>
+            <ul class="doc-list">
+              <li>BVEが路線を読み込んでいる間に、裏で路線の画像を軽くします。</li>
+              <li>すべての画像を先に確認し、軽くすると見た目が悪くなると判断したものは元のまま使います。</li>
+              <li>運転台は特に慎重に確認するので、計器やパネルの見やすさは保たれます。</li>
+              <li>うまく扱えないファイルはこれまでどおりBVEに任せるので、何かが消えることはありません。</li>
+              <li>物件や配置、描画のしかたは変えません。見た目はそのままです。</li>
+              <li>作業結果は覚えているので、同じ路線をもう一度開くときは速くなります。</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h3>はじめる前に</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>項目</th><th>要件</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>BVE Trainsim</td><td>5.x（5.8で確認）または 6.x</td></tr>
+                  <tr><td>BveEX</td><td>2.0以降をインストール済みであること</td></tr>
+                  <tr><td>.NET Framework</td><td>4.8（Windows 10/11なら最初から入っています）</td></tr>
+                  <tr><td>設定</td><td>不要です。BveEXが自動で読み込みます。</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="doc-callout">BveEXはautomatic9045氏が作ったローダーで、ここには含まれません。まだ入れていない場合は、次のセクションのBveEXの手順に沿って<a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">公式ダウンロードページ</a>から最新版を入れてください。入れたあとBVEを一度起動すると、必要なフォルダが作られます。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>1. BveEXをインストールする（初めての方のみ）</h3>
+            <p>最新のBveEXがすでに入っていて動作している場合は、このセクションを飛ばしてください。そうでない場合は次のとおりです。</p>
+            <ol class="doc-steps">
+              <li><strong><a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">公式のBveEXダウンロードページ</a>を開きます。</strong> 最新版をダウンロードしてください。exeインストーラー版が推奨です。サーバー混雑のためGitHubから直接ダウンロードするよう表示された場合は、代わりに<a href="https://github.com/automatic9045/BveEX/releases/latest/" target="_blank" rel="noopener">GitHubの最新リリース</a>を使ってください。</li>
+              <li><strong>インストーラーを実行します。</strong> ダウンロードした<code>BveEx_(version)_Setup.exe</code>を開き、画面の指示に従ってください。管理者権限は不要です。</li>
+              <li><strong>動作を確認します。</strong> BVEを起動し、BveEXのサンプルシナリオ（シンプルなサンプルで構いません）を開いてください。読み込み中にエラーが表示されても、完了までに消えることがあります。エラーが残らずシナリオが開ければ、BveEXの準備ができています。</li>
+            </ol>
+            <p class="doc-callout">BVE 5.8では、exeインストーラー版がBVE 5向けの追加作業を原則として自動で行います。BVE 6では動くのにBVE 5では動かない場合は、公式の<a href="https://bveex.okaoka-depot.com/download/bve5support/" target="_blank" rel="noopener">BVE 5サポートページ</a>の手順を試してください。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>2. ダウンロードして解凍</h3>
+            <p>このページのダウンロードパネルから<code>MVMiniMemory.zip</code>を取得し、デスクトップなど分かりやすい場所で解凍してください。中にあるのは<code>MVMiniMemory.dll</code>ひとつだけです。設定ファイルは不要で、初期設定のまま正しく動きます。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>3. 拡張を入れる</h3>
+            <ol class="doc-steps">
+              <li><strong>先にBVEを閉じます。</strong> 起動中のDLLは上書きできません。</li>
+              <li><strong>BveEXのExtensionsフォルダを開きます。</strong> 標準なら<code>C:\Users\Public\Documents\BveEx\2.0\Extensions</code>です。</li>
+              <li><strong>そこにDLLを置きます。</strong> MVquickloadも使う場合は2つ並べて置くだけです。</li>
+              <li><strong>BVEを起動して路線を開きます。</strong> MVMiniMemoryは裏で動きます。BVEの拡張バージョン画面からオン・オフも切り替えられます。</li>
+            </ol>
+            <pre class="code-block">C:\Users\Public\Documents\BveEx\2.0\Extensions\
+   MVMiniMemory.dll
+   MVQuickLoad.dll   （任意・推奨）</pre>
+            <p class="doc-warn">古いDLLを残したままにしないでください。<code>MVMiniMemory.dll</code>の古い版や<code>.disabled</code>ファイル、名前を変えたバックアップがあれば先に消してください。同じ働きをする2つのDLLが一緒にあると競合します。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>4. 効いているか確認する</h3>
+            <p>初めて開く路線では、画像を整えるぶん読み込みが少し長くなることがあります。2回目以降は覚えているので速くなります。画像の多い路線で、DLLあり・なしのBVEのメモリをタスクマネージャーで比べてみてください。差ははっきり出るはずです。このビルドはログを出さない作りなので、ログファイルは作られません。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>5. 必要なら設定を変える</h3>
+            <p>設定ファイルは必須ではありません。調整したい場合だけ、DLLと同じフォルダに<code>MVMiniMemory.ini</code>を作り、次のキーを書いてください。</p>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>キー</th><th>既定値</th><th>内容</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>Enabled</code></td><td>true</td><td>拡張全体のオン・オフ。</td></tr>
+                  <tr><td><code>ExcludeContains</code></td><td>（空）</td><td>セミコロン区切りのパス断片。一致するファイルには手を付けません。</td></tr>
+                  <tr><td><code>FreeTextureMemoryAfterLoading</code></td><td>true</td><td>読み込み完了後にメモリをWindowsへ返します。</td></tr>
+                  <tr><td><code>FreeTextureMemoryAtStations</code></td><td>true</td><td>駅でしばらく停車しているときも同様に行います。</td></tr>
+                  <tr><td><code>ReduceRamUsage</code></td><td>true</td><td>読み込み後に使っていないメモリを解放します。</td></tr>
+                  <tr><td><code>ReduceRamUsageAtStations</code></td><td>true</td><td>長い停車中にも使っていないメモリを解放します。</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>スイッチは<code>true</code>か<code>false</code>のどちらかで書いてください。無効な値は無視され、既定値のままになります。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>MVquickloadと一緒に使う</h3>
+            <p>MVMiniMemoryは単体でも動きますが、<a href="../mvquickload/">MVquickload</a>と組み合わせると効果的です。MVquickloadが読み込みを速くし、MVMiniMemoryが読み込んだ路線のメモリ使用量を減らします。両方入れるのがおすすめです。読み込み順に関係なく自動で連携します。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>トラブルシューティング</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>症状</th><th>対処</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>画像が前より見にくい</td><td>そのファイルのパスの一部を<code>ExcludeContains</code>に追加して対象外にするか、<code>MinPsnr</code>を上げて画質チェックを厳しくしてください。</td></tr>
+                  <tr><td>初回の読み込みが遅い</td><td>初回だけです。2回目以降は速くなります。</td></tr>
+                  <tr><td>メモリが変わらない</td><td>画像が少ない路線か、すでに圧縮済みの画像が多いのかもしれません。画像の多い路線で試してください。</td></tr>
+                  <tr><td>BVEが起動しない</td><td>BveEX 2.0以降と.NET Framework 4.8が入っているか、ExtensionsにMVMiniMemoryのDLLが1つだけか確認してください。</td></tr>
+                  <tr><td>路線の見た目がおかしい</td><td>DLLを外して開き直し、路線側の問題か確かめてください。</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="doc-section">
+            <h3>保証とサポートはありません</h3>
+            <p class="doc-warn">MVMiniMemoryは現状のまま提供されます。保証は一切ありません。使用中にバグやエラー、クラッシュ、互換性の問題が発生する可能性がありますので、そのことをご理解のうえ、自己責任でご利用ください。サポートは行っておらず、不具合を直すこともお約束できません。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>について</h3>
+            <p>MVMiniMemory v2.0.0.0はMoltenVertexによるものです。サイトのコンテンツは&copy; 2026 MoltenVertexです。BveEXはautomatic9045氏によるもので、このダウンロードには含まれません。</p>
+          </section>
+        </div>
+
+        <!-- ══════════ INDONESIAN ══════════ -->
+        <div class="lang-panel" data-lang="id" lang="id">
+          <div class="doc-kicker">Blog / Download</div>
+          <h2>Bikin rute BVE lebih hemat memori</h2>
+          <div class="doc-meta">
+            <span>16 Desember 2026</span>
+            <span>~4 menit baca</span>
+            <span class="badge green">BVE 5</span>
+            <span class="badge green">BVE 6</span>
+            <span class="badge teal">BveEX</span>
+          </div>
+          <p class="doc-lead">MVMiniMemory itu ekstensi BveEX kecil yang bikin rute makan memori lebih sedikit pas kamu main. Rute berat dengan banyak gambar bisa makan RAM dan memori grafis sampai beberapa GB, bikin game melambat atau kehabisan memori. MVMiniMemory meringankan gambar-gambar itu di belakang layar tanpa mengubah tampilan rute. Cukup unduh satu DLL dan taruh di folder Extensions, selesai.</p>
+
+          <section class="doc-section">
+            <h3>Yang dilakukan</h3>
+            <ul class="doc-list">
+              <li>Pas BVE membuka rute, diam-diam gambar-gambar rute diringankan di belakang layar.</li>
+              <li>Setiap gambar dicek dulu. Kalau diringankan malah kelihatan jelas lebih jelek, gambar aslinya yang dipakai.</li>
+              <li>Kabin dicek lebih hati-hati, jadi meteran dan panelnya tetap tajam.</li>
+              <li>Yang nggak bisa ditangani diteruskan ke BVE seperti biasa, jadi nggak ada yang hilang.</li>
+              <li>Objek, tata letak, dan cara rute digambar nggak diubah. Tampilannya tetap sama.</li>
+              <li>Hasil kerjanya diingat, jadi waktu rute yang sama dibuka lagi, loadingnya lebih cepat.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h3>Sebelum mulai</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Komponen</th><th>Kebutuhan</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>BVE Trainsim</td><td>5.x (diuji di 5.8) atau 6.x</td></tr>
+                  <tr><td>BveEX</td><td>2.0 atau lebih baru, sudah terpasang</td></tr>
+                  <tr><td>.NET Framework</td><td>4.8, sudah ada di Windows 10/11</td></tr>
+                  <tr><td>Setting</td><td>Nggak ada. BveEX yang deteksi sendiri.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="doc-callout">BveEX dibuat automatic9045 dan nggak ikut di unduhan ini. Kalau belum punya, ikuti tutorial BveEX di bagian berikutnya dari <a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">halaman download resmi BveEX</a> dan pasang rilisan terbarunya. Setelah itu jalankan BVE sekali supaya foldernya kebentuk.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>1. Pasang BveEX (khusus pertama kali)</h3>
+            <p>Lewati bagian ini kalau BveEX terbaru sudah terpasang dan berfungsi di PC kamu. Kalau belum:</p>
+            <ol class="doc-steps">
+              <li><strong>Buka <a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">halaman download resmi BveEX</a>.</strong> Ambil rilisan terbarunya. Versi exe installer yang direkomendasikan. Kalau halamannya bilang server sedang sibuk dan minta download langsung dari GitHub, pakai <a href="https://github.com/automatic9045/BveEX/releases/latest/" target="_blank" rel="noopener">rilisan terbaru di GitHub</a> sebagai gantinya.</li>
+              <li><strong>Jalankan installer-nya.</strong> Buka <code>BveEx_(version)_Setup.exe</code> yang sudah didownload dan ikuti petunjuk di layar. Hak administrator nggak diperlukan.</li>
+              <li><strong>Tes dulu.</strong> Jalankan BVE lalu buka skenario sampel BveEX (skenario sampel sederhana bisa dipakai). Error bisa muncul pas loading dan hilang sebelum loading selesai. Kalau skenarionya kebuka tanpa error yang tersisa, BveEX sudah siap.</li>
+            </ol>
+            <p class="doc-callout">Di BVE 5.8, exe installer biasanya menangani setup tambahan BVE 5 secara otomatis. Kalau BveEX jalan di BVE 6 tapi nggak di BVE 5, ikuti <a href="https://bveex.okaoka-depot.com/download/bve5support/" target="_blank" rel="noopener">halaman dukungan BVE 5</a> resminya.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>2. Unduh dan ekstrak</h3>
+            <p>Ambil <code>MVMiniMemory.zip</code> dari panel di halaman ini, lalu ekstrak ke tempat yang gampang dicari, misalnya Desktop. Isinya cuma satu file, <code>MVMiniMemory.dll</code>. Nggak ada file konfigurasi yang perlu disiapkan; setelan bawaannya sudah pas.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>3. Taruh di tempatnya</h3>
+            <ol class="doc-steps">
+              <li><strong>Tutup BVE dulu.</strong> DLL yang sedang dipakai nggak bisa ditimpa.</li>
+              <li><strong>Buka folder Extensions BveEX.</strong> Kalau standar, lokasinya <code>C:\Users\Public\Documents\BveEx\2.0\Extensions</code>.</li>
+              <li><strong>Tempel DLL-nya di sana.</strong> Selesai. Kalau pakai MVquickload juga, taruh dua-duanya berdampingan.</li>
+              <li><strong>Jalankan BVE dan buka rute.</strong> MVMiniMemory jalan diam-diam. Bisa juga dinyalakan atau dimatikan dari dialog versi ekstensi BVE.</li>
+            </ol>
+            <pre class="code-block">C:\Users\Public\Documents\BveEx\2.0\Extensions\
+   MVMiniMemory.dll
+   MVQuickLoad.dll   (opsional, disarankan)</pre>
+            <p class="doc-warn">Jangan biarkan dua versi bersamaan. Kalau masih ada <code>MVMiniMemory.dll</code> lama, file <code>.disabled</code>, atau backup dengan nama lain, hapus dulu. Dua DLL dengan fungsi sama bakal bertabrakan.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>4. Cek hasilnya</h3>
+            <p>Waktu pertama kali membuka rute, loading bisa sedikit lebih lama karena gambarnya disiapkan dulu. Setelah itu diingat, jadi buka ulang jadi cepat. Bandingkan memori proses BVE dengan dan tanpa DLL lewat Task Manager di rute yang banyak gambarnya; selisihnya bakal kelihatan jelas. Build ini memang sengaja nggak nulis log, jadi jangan cari file log.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>5. Setelan opsional</h3>
+            <p>File konfigurasi nggak wajib. Kalau mau mengatur sesuatu, buat <code>MVMiniMemory.ini</code> di sebelah DLL dan isi key berikut:</p>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Key</th><th>Default</th><th>Fungsinya</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>Enabled</code></td><td>true</td><td>Saklar utama ekstensi.</td></tr>
+                  <tr><td><code>ExcludeContains</code></td><td>(kosong)</td><td>Potongan path dipisah titik koma untuk file yang nggak boleh disentuh.</td></tr>
+                  <tr><td><code>FreeTextureMemoryAfterLoading</code></td><td>true</td><td>Kembalikan memori ke Windows setelah loading selesai.</td></tr>
+                  <tr><td><code>FreeTextureMemoryAtStations</code></td><td>true</td><td>Lakukan hal yang sama saat berhenti lama di stasiun.</td></tr>
+                  <tr><td><code>ReduceRamUsage</code></td><td>true</td><td>Lepaskan memori nganggur setelah loading.</td></tr>
+                  <tr><td><code>ReduceRamUsageAtStations</code></td><td>true</td><td>Lepaskan memori nganggur saat berhenti lama di stasiun.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Untuk switch, tulis persis <code>true</code> atau <code>false</code>. Nilai yang nggak valid diabaikan dan default tetap dipakai.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>Cocok dipakai bareng MVquickload</h3>
+            <p>MVMiniMemory jalan sendiri juga, tapi lebih bagus bareng <a href="../mvquickload/">MVquickload</a>. MVquickload bikin loading lebih cepat; MVMiniMemory bikin rute yang sudah kebuka lebih hemat memori. Pasang keduanya buat hasil terbaik. Mereka saling mendeteksi otomatis, nggak peduli urutan loading-nya.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>Pemecahan masalah</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Gejala</th><th>Yang bisa dilakukan</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Ada gambar yang kelihatan lebih jelek</td><td>Tambahkan sebagian path file itu ke <code>ExcludeContains</code> supaya dibiarkan, atau naikkan <code>MinPsnr</code> buat cek kualitas yang lebih ketat.</td></tr>
+                  <tr><td>Loading pertama lebih lambat</td><td>Wajar waktu pertama kali. Buka berikutnya lebih cepat.</td></tr>
+                  <tr><td>Memori nggak berubah</td><td>Mungkin rutenya sedikit gambarnya, atau gambarnya sudah terkompresi. Coba rute yang banyak gambarnya.</td></tr>
+                  <tr><td>BVE error pas mulai</td><td>Pastikan BveEX 2.0+ dan .NET 4.8 terpasang, dan cuma ada satu DLL MVMiniMemory di Extensions.</td></tr>
+                  <tr><td>Ada yang tampak aneh di rute</td><td>Coba lepas DLL-nya dan buka ulang buat mastiin masalahnya bukan dari rutenya.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="doc-section">
+            <h3>Tanpa garansi dan dukungan</h3>
+            <p class="doc-warn">MVMiniMemory dirilis apa adanya, tanpa garansi apa pun. Bug, error, crash, atau masalah kompatibilitas bisa saja terjadi saat kamu memakainya, jadi pakai dengan kesadaran itu dan atas risiko kamu sendiri. Dukungan tidak disediakan, dan perbaikan juga tidak dijanjikan.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>Tentang</h3>
+            <p>MVMiniMemory v2.0.0.0 dibuat MoltenVertex. Konten situs &copy; 2026 MoltenVertex. BveEX dibuat automatic9045 dan nggak ikut di unduhan ini.</p>
+          </section>
+        </div>
+
+      </article>
+
+      <aside class="doc-aside">
+        <div class="card download-card">
+          <div class="panel-header">
+            <span class="line-badge">Files</span>
+            <span class="panel-title">Downloads</span>
+          </div>
+
+          <div class="lang-panel" data-lang="en" lang="en">
+            <p class="dl-note">Version 2.0.0.0 &middot; BveEX extension</p>
+            <ul class="download-list">
+              <li><a href="downloads/MVMiniMemory.zip" download><span class="file-type">ZIP</span><span><strong>MVMiniMemory.zip</strong><small>Contains MVMiniMemory.dll · BVE 5/6</small></span></a></li>
+            </ul>
+            <p class="dl-hash"><span class="hash-label">SHA-256 Checksum (ZIP)</span><code>535d9ed18dd1118249eb8a0965a3ed98c42e2b5c10c0a14e76af92c2c4e8a90d</code></p>
+            <p class="dl-note">BveEX isn't included. Install BveEX 2.0+ first, then copy the DLL into <code>C:\Users\Public\Documents\BveEx\2.0\Extensions</code>. Works standalone, better with <a href="../mvquickload/">MVquickload</a>.</p>
+            <div class="donate-slot">
+              <script type="text/javascript" src="https://storage.sociabuzz.com/storage/js/main/buttononwebsite/index.min.js"></script>
+              <script>
+                sbBoW.draw('moltenvertex', 'U3VwcG9ydCBNZSE=', 'position-top-middle', '#ff9900', '#FFFFFF');
+                (function () {
+                  var slot = document.currentScript ? document.currentScript.closest('.donate-slot') : null;
+                  if (!slot) return;
+                  var tries = 0;
+                  (function grab() {
+                    var wrapper = slot.querySelector(':scope > #wrapperFloatingBtn');
+                    if (!wrapper) {
+                      wrapper = document.querySelector('#wrapperFloatingBtn:not([data-moved])');
+                    }
+                    if (wrapper) {
+                      wrapper.dataset.moved = '1';
+                      wrapper.style.position = 'static';
+                      wrapper.style.zIndex = 'auto';
+                      wrapper.style.width = 'auto';
+                      slot.appendChild(wrapper);
+                    } else if (tries++ < 40) {
+                      setTimeout(grab, 50);
+                    }
+                  })();
+                  /* Modal lives outside the card so it is never clipped and the close button stays clickable */
+                  slot.addEventListener('click', function (e) {
+                    if (e.target.closest('#btnModal')) {
+                      setTimeout(function () {
+                        ['sbModalOverlay', 'sbModal'].forEach(function (id) {
+                          var el = document.getElementById(id);
+                          if (el && el.parentElement !== document.body) document.body.appendChild(el);
+                        });
+                      }, 0);
+                    }
+                  });
+                })();
+              </script>
+            </div>
+          </div>
+
+          <div class="lang-panel" data-lang="jp" lang="ja">
+            <p class="dl-note">バージョン 2.0.0.0 &middot; BveEX拡張</p>
+            <ul class="download-list">
+              <li><a href="downloads/MVMiniMemory.zip" download><span class="file-type">ZIP</span><span><strong>MVMiniMemory.zip</strong><small>MVMiniMemory.dll 入り · BVE 5/6</small></span></a></li>
+            </ul>
+            <p class="dl-hash"><span class="hash-label">SHA-256 チェックサム (ZIP)</span><code>535d9ed18dd1118249eb8a0965a3ed98c42e2b5c10c0a14e76af92c2c4e8a90d</code></p>
+            <div class="donate-slot">
+              <script type="text/javascript" src="https://storage.sociabuzz.com/storage/js/main/buttononwebsite/index.min.js"></script>
+              <script>
+                sbBoW.draw('moltenvertex', '44K144Od44O844OI44GX44Gm44GP44Gg44GV44GE', 'position-top-middle', '#ff9900', '#FFFFFF');
+                (function () {
+                  var slot = document.currentScript ? document.currentScript.closest('.donate-slot') : null;
+                  if (!slot) return;
+                  var tries = 0;
+                  (function grab() {
+                    var wrapper = slot.querySelector(':scope > #wrapperFloatingBtn');
+                    if (!wrapper) {
+                      wrapper = document.querySelector('#wrapperFloatingBtn:not([data-moved])');
+                    }
+                    if (wrapper) {
+                      wrapper.dataset.moved = '1';
+                      wrapper.style.position = 'static';
+                      wrapper.style.zIndex = 'auto';
+                      wrapper.style.width = 'auto';
+                      slot.appendChild(wrapper);
+                    } else if (tries++ < 40) {
+                      setTimeout(grab, 50);
+                    }
+                  })();
+                  /* Modal lives outside the card so it is never clipped and the close button stays clickable */
+                  slot.addEventListener('click', function (e) {
+                    if (e.target.closest('#btnModal')) {
+                      setTimeout(function () {
+                        ['sbModalOverlay', 'sbModal'].forEach(function (id) {
+                          var el = document.getElementById(id);
+                          if (el && el.parentElement !== document.body) document.body.appendChild(el);
+                        });
+                      }, 0);
+                    }
+                  });
+                })();
+              </script>
+            </div>
+          </div>
+
+          <div class="lang-panel" data-lang="id" lang="id">
+            <p class="dl-note">Versi 2.0.0.0 &middot; Ekstensi BveEX</p>
+            <ul class="download-list">
+              <li><a href="downloads/MVMiniMemory.zip" download><span class="file-type">ZIP</span><span><strong>MVMiniMemory.zip</strong><small>Isinya MVMiniMemory.dll · BVE 5/6</small></span></a></li>
+            </ul>
+            <p class="dl-hash"><span class="hash-label">SHA-256 Checksum (ZIP)</span><code>535d9ed18dd1118249eb8a0965a3ed98c42e2b5c10c0a14e76af92c2c4e8a90d</code></p>
+            <p class="dl-note">BveEX nggak ikut. Pasang BveEX 2.0+ dulu, lalu taruh DLL-nya di <code>C:\Users\Public\Documents\BveEx\2.0\Extensions</code>. Jalan sendiri juga bisa, lebih bagus bareng <a href="../mvquickload/">MVquickload</a>.</p>
+            <div class="donate-slot">
+              <script type="text/javascript" src="https://storage.sociabuzz.com/storage/js/main/buttononwebsite/index.min.js"></script>
+              <script>
+                sbBoW.draw('moltenvertex', 'RHVrdW5nIFNheWEh', 'position-top-middle', '#ff9900', '#FFFFFF');
+                (function () {
+                  var slot = document.currentScript ? document.currentScript.closest('.donate-slot') : null;
+                  if (!slot) return;
+                  var tries = 0;
+                  (function grab() {
+                    var wrapper = slot.querySelector(':scope > #wrapperFloatingBtn');
+                    if (!wrapper) {
+                      wrapper = document.querySelector('#wrapperFloatingBtn:not([data-moved])');
+                    }
+                    if (wrapper) {
+                      wrapper.dataset.moved = '1';
+                      wrapper.style.position = 'static';
+                      wrapper.style.zIndex = 'auto';
+                      wrapper.style.width = 'auto';
+                      slot.appendChild(wrapper);
+                    } else if (tries++ < 40) {
+                      setTimeout(grab, 50);
+                    }
+                  })();
+                  /* Modal lives outside the card so it is never clipped and the close button stays clickable */
+                  slot.addEventListener('click', function (e) {
+                    if (e.target.closest('#btnModal')) {
+                      setTimeout(function () {
+                        ['sbModalOverlay', 'sbModal'].forEach(function (id) {
+                          var el = document.getElementById(id);
+                          if (el && el.parentElement !== document.body) document.body.appendChild(el);
+                        });
+                      }, 0);
+                    }
+                  });
+                })();
+              </script>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <div class="statusbar">
+    <span>MVMiniMemory v2.0.0.0</span>
+    <span>BVE 5 / BVE 6 &middot; BveEX 2.0+</span>
+    <span>MVMiniMemory by MoltenVertex</span>
+    <span id="statusText" style="margin-left:auto">MoltenVertex</span>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var buttons = document.querySelectorAll('.lang-btn');
+      var langMap = { en: 'en', jp: 'ja', id: 'id' };
+
+      function applyLanguage(lang) {
+        if (!langMap[lang]) lang = 'en';
+        root.dataset.lang = lang;
+        root.lang = langMap[lang];
+        buttons.forEach(function (button) {
+          button.setAttribute('aria-pressed', button.dataset.lang === lang ? 'true' : 'false');
+        });
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          var lang = button.dataset.lang;
+          applyLanguage(lang);
+          try { localStorage.setItem('mv-lang', lang); } catch (e) { }
+        });
+      });
+
+      applyLanguage(root.dataset.lang || 'en');
+    })();
+  </script>
+
+</body>
+
+</html>
