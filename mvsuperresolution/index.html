@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MVSuperResolution: Smoother frames for BVE Trainsim 5/6</title>
+  <meta name="description" content="MVSuperResolution is a BveEX extension that helps BVE Trainsim 5 and 6 run smoother by drawing the 3D view at a lower resolution and sharpening it back up. Download the DLL and drop it into the BveEX Extensions folder.">
+  <meta name="theme-color" content="#f0f0f0">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MVSuperResolution: Smoother frames for BVE Trainsim 5/6">
+  <meta property="og:description" content="One DLL, settings in BVE's right-click menu: smoother frames for heavy BVE 5 and 6 routes. Guide in English, Japanese, and Indonesian.">
+  <meta property="og:url" content="https://moltenvertex.github.io/mvsuperresolution/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F39700'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='24' font-weight='900' fill='%23ffffff' text-anchor='middle'%3EMV%3C/text%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var supported = ['en', 'jp', 'id'];
+      var saved = null;
+      try { saved = localStorage.getItem('mv-lang'); } catch (e) { }
+      if (supported.indexOf(saved) === -1) {
+        var nav = (navigator.language || 'en').toLowerCase();
+        saved = nav.indexOf('ja') === 0 ? 'jp' : nav.indexOf('id') === 0 ? 'id' : 'en';
+      }
+      document.documentElement.dataset.lang = saved;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/editors.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="../js/theme.js"></script>
+</head>
+
+<body class="cab-theme doc-page">
+
+  <div class="top-bar">
+    <a href="../index.html" class="back-station-chip">&#8592; Station</a>
+    <span>MVSuperResolution</span>
+    <span class="meta">Blog / Download</span>
+  </div>
+
+  <div class="name-board">
+    <div class="station-medallion">
+      <span class="letter">U</span>
+      <span class="number">11</span>
+    </div>
+    <div class="title-group">
+      <h1>MVSuperResolution</h1>
+      <div class="subtitle">Smoother frames for BVE Trainsim 5/6</div>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" class="btn lang-btn" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="btn lang-btn" data-lang="jp" aria-pressed="false">JP</button>
+      <button type="button" class="btn lang-btn" data-lang="id" aria-pressed="false">ID</button>
+    </div>
+  </div>
+
+  <div class="direction-bar">
+    <span class="line-stripe"></span>
+    <span class="arrow">&#8594;</span>
+    <span class="label">Article</span>
+    <span class="dest">Smoother frames &middot; BVE Trainsim 5/6 &middot; BveEX extension</span>
+  </div>
+
+  <main class="doc-main">
+    <div class="doc-shell">
+
+      <article class="card doc-article">
+
+        <!-- ══════════ ENGLISH ══════════ -->
+        <div class="lang-panel" data-lang="en" lang="en">
+          <div class="doc-kicker">Blog / Download</div>
+          <h2>Make BVE run smoother, without blurring the view</h2>
+          <div class="doc-meta">
+            <span>December 19, 2026</span>
+            <span>~4 min read</span>
+            <span class="badge green">BVE 5</span>
+            <span class="badge green">BVE 6</span>
+            <span class="badge teal">BveEX</span>
+          </div>
+          <p class="doc-lead">MVSuperResolution is a small BveEX extension that helps BVE Trainsim 5 and 6 run smoother on heavy routes. It draws the 3D world at a slightly lower resolution, then sharpens it back up to fit your screen, using two well-known upscaling methods from AMD and Qualcomm. The cab and on-screen panels are left alone, so gauges stay crisp. Download one DLL, drop it into the BveEX Extensions folder, and adjust everything from a small window in BVE's right-click menu.</p>
+
+          <section class="doc-section">
+            <h3>What it does</h3>
+            <ul class="doc-list">
+              <li>It draws the 3D view (scenery, tracks, buildings) at a lower resolution, then enlarges it back to your screen with a smart upscaler. That means less work for your graphics card, so heavy routes can run smoother.</li>
+              <li>Two upscalers to choose from: FSR (AMD) and SGSR (Qualcomm). Both are designed to keep edges clean while they enlarge the picture.</li>
+              <li>The cab, gauges, and other on-screen panels stay at full resolution, so text and needles remain sharp.</li>
+              <li>Nothing in your route or train files is changed. It only affects how the 3D picture is drawn while you play.</li>
+              <li>Settings can be changed while a route is running; changes apply right away, no restart needed.</li>
+              <li>If something goes wrong, it steps aside and lets BVE draw normally, so the game keeps working.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h3>Before you start</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Component</th><th>Requirement</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>BVE Trainsim</td><td>5.x (tested on 5.8) or 6.x</td></tr>
+                  <tr><td>BveEX</td><td>2.0 or newer, already installed</td></tr>
+                  <tr><td>.NET Framework</td><td>4.8, already on Windows 10 and 11</td></tr>
+                  <tr><td>Setup</td><td>No config needed. BveEX picks it up automatically.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="doc-callout">BveEX is made by automatic9045 and isn't included here. If you don't have it yet, follow the BveEX tutorial in the next section using the <a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">official BveEX download page</a>. Install the latest release first, then open BVE once so BveEX can create its folders.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>1. Install BveEX (first time only)</h3>
+            <p>Skip this section if the latest BveEX already works on your PC. Otherwise:</p>
+            <ol class="doc-steps">
+              <li><strong>Open the <a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">official BveEX download page</a>.</strong> Get the latest release. The exe installer version is recommended. If the page says the server is busy and asks you to download from GitHub directly, use the <a href="https://github.com/automatic9045/BveEX/releases/latest/" target="_blank" rel="noopener">latest GitHub release</a> instead.</li>
+              <li><strong>Run the installer.</strong> Open the downloaded <code>BveEx_(version)_Setup.exe</code> and follow the on-screen instructions. Administrator rights are not needed.</li>
+              <li><strong>Test it.</strong> Start BVE and open a BveEX sample scenario (the simple sample scenario works). An error can appear while loading and disappear before loading finishes. If the scenario opens with no remaining errors, BveEX is ready.</li>
+            </ol>
+            <p class="doc-callout">On BVE 5.8, the exe installer normally handles the extra BVE 5 setup automatically. If BveEX works in BVE 6 but not in BVE 5, follow the official <a href="https://bveex.okaoka-depot.com/download/bve5support/" target="_blank" rel="noopener">BVE 5 support page</a>.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>2. Download and unzip</h3>
+            <p>Grab <code>MVSuperResolution.zip</code> from the panel on this page and extract it somewhere easy to find, like your Desktop. Inside is a single file, <code>MVSuperResolution.dll</code>. There's no config file to set up; the defaults already do the right thing.</p>
+            <p class="doc-callout">If you unzip with Windows Explorer, unblock the ZIP first: right-click <code>MVSuperResolution.zip</code> &rarr; Properties &rarr; tick <strong>Unblock</strong> (if shown) &rarr; OK, then extract. This stops Windows' downloaded-file mark from being copied onto the DLL, which otherwise makes .NET refuse to load it with &ldquo;Operation is not supported (0x80131515)&rdquo;. The same applies when updating.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>3. Put it in place</h3>
+            <ol class="doc-steps">
+              <li><strong>Close BVE first.</strong> You can't replace a DLL while BVE is using it.</li>
+              <li><strong>Open the BveEX Extensions folder.</strong> With a standard install it's <code>C:\Users\Public\Documents\BveEx\2.0\Extensions</code>.</li>
+              <li><strong>Paste the DLL in there.</strong> That's it. It can sit next to MVquickload and MVMiniMemory.</li>
+              <li><strong>Start BVE and open a route.</strong> MVSuperResolution starts working on its own, and the 3D view is upscaled right away. It can also be switched on and off from BVE's extension version dialog.</li>
+            </ol>
+            <pre class="code-block">C:\Users\Public\Documents\BveEx\2.0\Extensions\
+   MVSuperResolution.dll
+   MVQuickLoad.dll        (optional, recommended)
+   MVMiniMemory.dll       (optional, recommended)</pre>
+            <p class="doc-warn">Don't leave two versions in the folder. If you still have an older <code>MVSuperResolution.dll</code>, a <code>.disabled</code> file, or a renamed backup, remove it first. Two copies doing the same job will clash.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>4. Choose your settings</h3>
+            <p>Right-click BVE's main window and pick <strong>MVSuperResolution settings...</strong>. A small window opens with every option. Changes are saved as you make them and apply to the route you're driving right away, so you can watch the picture change. Close the window when you're done; no restart needed.</p>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Setting</th><th>What it does</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>Enable upscaling</code></td><td>Turns the effect on or off. Off means BVE draws the normal way.</td></tr>
+                  <tr><td><code>Quality preset</code></td><td>How much lower the 3D view is drawn before it's enlarged. <em>Ultra Quality</em> (77%) looks closest to normal, then <em>Quality</em> (67%, default), <em>Balanced</em> (59%), <em>Performance</em> (50%, lightest), or <em>Custom</em>.</td></tr>
+                  <tr><td><code>Method</code></td><td>Which upscaler does the enlarging. <em>FSR</em> (AMD, default) and <em>SGSR</em> / <em>SGSR-Edge</em> (Qualcomm) both give a smooth, clean picture; SGSR-Edge also works harder on diagonal lines. <em>Bilinear</em> is a simple basic upscale for comparison, and <em>Off</em> turns upscaling off.</td></tr>
+                  <tr><td><code>Render resolution (%)</code></td><td>The same thing as the preset, shown as a number. Lower means less work for your graphics card and more speed; higher means a sharper picture. Editing it switches the preset to Custom.</td></tr>
+                  <tr><td><code>FSR sharpness (stops)</code></td><td>How much extra sharpening FSR adds. Lower is sharper, higher is softer.</td></tr>
+                  <tr><td><code>SGSR profile</code></td><td><em>Quality</em> (default) or <em>Reference</em>. Quality includes a couple of small fixes from Qualcomm's newer version.</td></tr>
+                  <tr><td><code>SGSR edge threshold</code>, <code>SGSR edge sharpness</code></td><td>Fine-tuning for the SGSR-Edge method. The defaults are a good place to start.</td></tr>
+                  <tr><td><code>Write log</code>, <code>Safe mode</code></td><td>Diagnostics. Leave these alone unless you're trying to find a problem.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="doc-callout">On a heavy route, try the Quality or Balanced preset first. If you want more frames, move to Performance; if the picture looks too soft, go back toward Ultra Quality. You can change it while driving and see the difference straight away. The <strong>Licenses</strong> button shows the full AMD FSR and Qualcomm SGSR license texts.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>5. See if it helped</h3>
+            <p>Open a route with a lot of scenery and compare how smooth the view feels with the extension on and off (the <code>Enable upscaling</code> box in the settings window is the quickest way to switch). Heavy routes benefit most; light routes may already run at full speed and show little difference. If you don't notice a change, your graphics card may not be the bottleneck.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>Notes</h3>
+            <ul class="doc-list">
+              <li>It works on the 3D view only. The cab and on-screen panels are not upscaled, on purpose, so they stay sharp.</li>
+              <li>It enlarges each frame on its own (no motion-based tricks), so very fast movement can shimmer slightly. That's normal for this kind of upscaling; a higher quality preset or SGSR-Edge can help.</li>
+              <li>It works alongside MVquickload and MVMiniMemory; they don't interfere with each other.</li>
+              <li>This build is deliberately silent during normal use, so don't expect a log file.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h3>Troubleshooting</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Symptom</th><th>What to do</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>No difference in frame rate</td><td>The route may already be light, or your CPU is the bottleneck rather than the graphics card. Try a heavier route and compare with <code>Enable upscaling</code> off.</td></tr>
+                  <tr><td>Picture looks blurry or too soft</td><td>Raise the quality preset (toward Ultra Quality) or Render resolution, or try SGSR-Edge. Lower FSR sharpness for a crisper result.</td></tr>
+                  <tr><td>The settings window won't open</td><td>Make sure the DLL sits directly in <code>Extensions</code> (not in a subfolder), there's only one copy, and the latest BveEX is installed. Right-click BVE's main window and choose &ldquo;MVSuperResolution settings...&rdquo;.</td></tr>
+                  <tr><td>BVE won't start</td><td>Make sure BveEX 2.0+ and .NET Framework 4.8 are installed, and that there's only one MVSuperResolution DLL in Extensions.</td></tr>
+                  <tr><td>Something looks off in a route</td><td>Turn off <code>Enable upscaling</code> or take the DLL out and reload to see if the problem is with the route itself.</td></tr>
+                  <tr><td>&ldquo;Operation is not supported (0x80131515)&rdquo;</td><td>Windows' downloaded-file block was copied onto the DLL. Close BVE, right-click the installed <code>MVSuperResolution.dll</code> &rarr; Properties &rarr; tick <strong>Unblock</strong> (if shown) &rarr; Apply, then start BVE again. For future updates, unblock the ZIP before extracting.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="doc-section">
+            <h3>No warranty or support</h3>
+            <p class="doc-warn">MVSuperResolution is provided as is. There is no warranty of any kind. Bugs, errors, crashes, or compatibility problems may happen while you use it, so please use it with that in mind and at your own risk. Support is not provided, and fixes are not promised.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>About</h3>
+            <p>MVSuperResolution v1.0.0.0 is made by MoltenVertex. Website content &copy; 2026 MoltenVertex. BveEX is by automatic9045 and isn't included in this download. Upscaling uses algorithms from AMD (FSR 1) and Qualcomm (SGSR 1); open the <strong>Licenses</strong> button in the settings window to read their licenses.</p>
+          </section>
+        </div>
+
+        <!-- ══════════ JAPANESE ══════════ -->
+        <div class="lang-panel" data-lang="jp" lang="ja">
+          <div class="doc-kicker">ブログ / ダウンロード</div>
+          <h2>見た目をぼやけさせずに、BVEの動きを滑らかに</h2>
+          <div class="doc-meta">
+            <span>2026年12月19日</span>
+            <span>約4分</span>
+            <span class="badge green">BVE 5</span>
+            <span class="badge green">BVE 6</span>
+            <span class="badge teal">BveEX</span>
+          </div>
+          <p class="doc-lead">MVSuperResolutionは、重い路線でもBVE Trainsim 5/6の動作を滑らかにする小さなBveEX拡張です。3Dの風景を少し低い解像度で描いてから、画面に合わせて高画質に拡大します。拡大にはAMDとQualcommの有名なアップスケーラーを使っています。運転台や画面上のパネルはそのままなので、計器はくっきりしたままです。DLLをExtensionsフォルダに入れ、設定はBVEの右クリックメニューから開く小さな画面で変えられます。</p>
+
+          <section class="doc-section">
+            <h3>できること</h3>
+            <ul class="doc-list">
+              <li>3Dの風景（線路や建物など）を少し低い解像度で描き、賢いアップスケーラーで画面の大きさに戻します。グラフィックカードの負担が減るので、重い路線でも動作が滑らかになります。</li>
+              <li>アップスケーラーは2種類から選べます。AMDのFSRとQualcommのSGSRで、どちらも拡大時に輪郭をきれいに保つよう作られています。</li>
+              <li>運転台や計器、画面上のパネルは元の解像度のままなので、文字や針はくっきりしています。</li>
+              <li>路線や車両のファイルは一切変更しません。プレイ中の3D画面の描き方だけに影響します。</li>
+              <li>路線を走らせたまま設定を変えられます。変更はすぐに反映され、再起動は不要です。</li>
+              <li>何か問題が起きたときは拡張が休止してBVEが通常どおり描くので、ゲームはそのまま動きます。</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h3>はじめる前に</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>項目</th><th>要件</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>BVE Trainsim</td><td>5.x（5.8で確認）または 6.x</td></tr>
+                  <tr><td>BveEX</td><td>2.0以降をインストール済みであること</td></tr>
+                  <tr><td>.NET Framework</td><td>4.8（Windows 10/11なら最初から入っています）</td></tr>
+                  <tr><td>設定</td><td>不要です。BveEXが自動で読み込みます。</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="doc-callout">BveEXはautomatic9045氏が作ったローダーで、ここには含まれません。まだ入れていない場合は、次のセクションのBveEXの手順に沿って<a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">公式ダウンロードページ</a>から最新版を入れてください。入れたあとBVEを一度起動すると、必要なフォルダが作られます。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>1. BveEXをインストールする（初めての方のみ）</h3>
+            <p>最新のBveEXがすでに入っていて動作している場合は、このセクションを飛ばしてください。そうでない場合は次のとおりです。</p>
+            <ol class="doc-steps">
+              <li><strong><a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">公式のBveEXダウンロードページ</a>を開きます。</strong> 最新版をダウンロードしてください。exeインストーラー版が推奨です。サーバー混雑のためGitHubから直接ダウンロードするよう表示された場合は、代わりに<a href="https://github.com/automatic9045/BveEX/releases/latest/" target="_blank" rel="noopener">GitHubの最新リリース</a>を使ってください。</li>
+              <li><strong>インストーラーを実行します。</strong> ダウンロードした<code>BveEx_(version)_Setup.exe</code>を開き、画面の指示に従ってください。管理者権限は不要です。</li>
+              <li><strong>動作を確認します。</strong> BVEを起動し、BveEXのサンプルシナリオ（シンプルなサンプルで構いません）を開いてください。読み込み中にエラーが表示されても、完了までに消えることがあります。エラーが残らずシナリオが開ければ、BveEXの準備ができています。</li>
+            </ol>
+            <p class="doc-callout">BVE 5.8では、exeインストーラー版がBVE 5向けの追加作業を原則として自動で行います。BVE 6では動くのにBVE 5では動かない場合は、公式の<a href="https://bveex.okaoka-depot.com/download/bve5support/" target="_blank" rel="noopener">BVE 5サポートページ</a>の手順を試してください。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>2. ダウンロードして解凍</h3>
+            <p>このページのダウンロードパネルから<code>MVSuperResolution.zip</code>を取得し、デスクトップなど分かりやすい場所で解凍してください。中にあるのは<code>MVSuperResolution.dll</code>ひとつだけです。設定ファイルは不要で、初期設定のまま正しく動きます。</p>
+            <p class="doc-callout">Windowsのエクスプローラーで解凍する場合は、解凍前に<code>MVSuperResolution.zip</code>を右クリック → プロパティ →（表示されれば）<strong>ブロックの解除</strong>にチェック → OKしてから解凍してください。これにより、ダウンロード元の安全マークがDLLに伝播し、.NETが「Operation is not supported (0x80131515)」として読み込みを拒否するのを防げます。更新時も同じです。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>3. 拡張を入れる</h3>
+            <ol class="doc-steps">
+              <li><strong>先にBVEを閉じます。</strong> 起動中のDLLは上書きできません。</li>
+              <li><strong>BveEXのExtensionsフォルダを開きます。</strong> 標準なら<code>C:\Users\Public\Documents\BveEx\2.0\Extensions</code>です。</li>
+              <li><strong>そこにDLLを置きます。</strong> MVquickloadやMVMiniMemoryと同じ場所に並べて置けます。</li>
+              <li><strong>BVEを起動して路線を開きます。</strong> MVSuperResolutionは自動で動き始め、3D画面がすぐに高画質で拡大されます。BVEの拡張バージョン画面からオン・オフも切り替えられます。</li>
+            </ol>
+            <pre class="code-block">C:\Users\Public\Documents\BveEx\2.0\Extensions\
+   MVSuperResolution.dll
+   MVQuickLoad.dll        （任意・推奨）
+   MVMiniMemory.dll       （任意・推奨）</pre>
+            <p class="doc-warn">古いDLLを残したままにしないでください。<code>MVSuperResolution.dll</code>の古い版や<code>.disabled</code>ファイル、名前を変えたバックアップがあれば先に消してください。同じ働きをする2つのDLLが一緒にあると競合します。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>4. 設定を選ぶ</h3>
+            <p>BVEのメインウィンドウを右クリックし、<strong>MVSuperResolution settings...</strong>を選びます。すべての項目をまとめた小さな画面が開きます。変更はその場で保存され、走っている路線にもすぐ反映されるので、画面を見ながら違いを確かめられます。終わったら画面を閉じるだけです。BVEの再起動は不要です。</p>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>設定</th><th>内容</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>Enable upscaling</code></td><td>拡大処理のオン・オフ。オフにするとBVEは通常どおり描きます。</td></tr>
+                  <tr><td><code>Quality preset</code></td><td>3D画面をどれだけ低い解像度で描くか。<em>Ultra Quality</em>（77%）が最も元の画質に近く、次に<em>Quality</em>（67%、既定）、<em>Balanced</em>（59%）、<em>Performance</em>（50%、一番軽い）、<em>Custom</em>があります。</td></tr>
+                  <tr><td><code>Method</code></td><td>拡大を担当するアップスケーラー。<em>FSR</em>（AMD、既定）と<em>SGSR</em>／<em>SGSR-Edge</em>（Qualcomm）はどちらも滑らかで輪郭のきれいな画になります。SGSR-Edgeは斜めの線をより丁寧に扱います。<em>Bilinear</em>は比較用の単純な拡大、<em>Off</em>は拡大なしです。</td></tr>
+                  <tr><td><code>Render resolution (%)</code></td><td>プリセットを数字で表したものです。低いほどグラフィックカードの負担が減って速くなり、高いほど画質が上がります。数字を変えるとプリセットはCustomになります。</td></tr>
+                  <tr><td><code>FSR sharpness (stops)</code></td><td>FSRが足すシャープの強さ。低いほどくっきり、高いほどやわらかくなります。</td></tr>
+                  <tr><td><code>SGSR profile</code></td><td><em>Quality</em>（既定）または<em>Reference</em>。QualityにはQualcommの新しい版の小さな改良が入っています。</td></tr>
+                  <tr><td><code>SGSR edge threshold</code>、<code>SGSR edge sharpness</code></td><td>SGSR-Edge方式の微調整用です。まずは既定値のままで問題ありません。</td></tr>
+                  <tr><td><code>Write log</code>、<code>Safe mode</code></td><td>診断用です。問題を調べるとき以外はそのままにしてください。</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="doc-callout">重い路線では、まずQualityかBalancedを試してください。もっとフレームレートが欲しいときはPerformanceへ、画質がぼやけると感じたらUltra Quality側へ戻します。走行中でも変えられるので、違いをすぐ確認できます。<strong>Licenses</strong>ボタンでAMD FSRとQualcomm SGSRのライセンス全文を確認できます。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>5. 効いているか確認する</h3>
+            <p>風景の多い路線を開き、拡張をオン・オフにして動きの滑らかさを比べてください（設定画面の<code>Enable upscaling</code>で切り替えるのが一番手軽です）。重い路線ほど効果が出やすく、軽い路線ではもともと十分な速さが出ていて違いが分かりにくいこともあります。速さが変わらない場合、ボトルネックがグラフィックカードではなくCPUかもしれません。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>メモ</h3>
+            <ul class="doc-list">
+              <li>対象は3D画面だけです。運転台や画面上のパネルは、くっきり保つためにあえて拡大していません。</li>
+              <li>1枚ずつ画像を拡大する方式（動きを利用する方式ではない）なので、非常に速く動く場面では少しちらつくことがあります。この方式ではよくあることで、品質プリセットを上げるかSGSR-Edgeを使うと軽減できます。</li>
+              <li>MVquickloadやMVMiniMemoryと一緒に使えます。お互いに干渉しません。</li>
+              <li>通常使用時はログを出さない作りなので、ログファイルは作られません。</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h3>トラブルシューティング</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>症状</th><th>対処</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>フレームレートが変わらない</td><td>路線が軽いか、ボトルネックがグラフィックカードではなくCPUかもしれません。重い路線で<code>Enable upscaling</code>をオフにして比べてください。</td></tr>
+                  <tr><td>画質がぼやける／やわらかすぎる</td><td>品質プリセットを上げる（Ultra Quality側へ）か、Render resolutionを上げる、またはSGSR-Edgeを試してください。FSR sharpnessを下げるとくっきりします。</td></tr>
+                  <tr><td>設定画面が開かない</td><td>DLLが<code>Extensions</code>の直下（サブフォルダではない）に1つだけあるか、最新のBveEXが入っているか確認してください。BVEのメインウィンドウを右クリックして「MVSuperResolution settings...」を選びます。</td></tr>
+                  <tr><td>BVEが起動しない</td><td>BveEX 2.0以降と.NET Framework 4.8が入っているか、ExtensionsにMVSuperResolutionのDLLが1つだけか確認してください。</td></tr>
+                  <tr><td>路線の見た目がおかしい</td><td><code>Enable upscaling</code>をオフにするかDLLを外して開き直し、路線側の問題か確かめてください。</td></tr>
+                  <tr><td>「Operation is not supported (0x80131515)」と表示される</td><td>ダウンロードファイルのブロックマークがDLLに伝播しています。BVEを閉じ、<code>MVSuperResolution.dll</code>を右クリック → プロパティ →（表示されれば）<strong>ブロックの解除</strong>にチェック → 適用してからBVEを起動し直してください。今後の更新時はZIPを解凍する前にブロック解除してください。</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="doc-section">
+            <h3>保証とサポートはありません</h3>
+            <p class="doc-warn">MVSuperResolutionは現状のまま提供されます。保証は一切ありません。使用中にバグやエラー、クラッシュ、互換性の問題が発生する可能性がありますので、そのことをご理解のうえ、自己責任でご利用ください。サポートは行っておらず、不具合を直すこともお約束できません。</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>について</h3>
+            <p>MVSuperResolution v1.0.0.0はMoltenVertexによるものです。サイトのコンテンツは&copy; 2026 MoltenVertexです。BveEXはautomatic9045氏によるもので、このダウンロードには含まれません。アップスケーリングにはAMD（FSR 1）とQualcomm（SGSR 1）の方式を使っており、ライセンスは設定画面の<strong>Licenses</strong>ボタンから確認できます。</p>
+          </section>
+        </div>
+
+        <!-- ══════════ INDONESIAN ══════════ -->
+        <div class="lang-panel" data-lang="id" lang="id">
+          <div class="doc-kicker">Blog / Download</div>
+          <h2>Bikin BVE lebih lancar tanpa bikin gambarnya buram</h2>
+          <div class="doc-meta">
+            <span>19 Desember 2026</span>
+            <span>~4 menit baca</span>
+            <span class="badge green">BVE 5</span>
+            <span class="badge green">BVE 6</span>
+            <span class="badge teal">BveEX</span>
+          </div>
+          <p class="doc-lead">MVSuperResolution itu ekstensi BveEX kecil yang bikin BVE Trainsim 5/6 lebih lancar di rute berat. Tampilan 3D-nya digambar di resolusi yang sedikit lebih rendah, lalu diperbesar kembali ke ukuran layar pakai dua upscaler terkenal dari AMD dan Qualcomm. Kabin dan panel di layar nggak disentuh, jadi meterannya tetap tajam. Cukup unduh satu DLL, taruh di folder Extensions, dan atur semuanya dari jendela kecil di menu klik kanan BVE.</p>
+
+          <section class="doc-section">
+            <h3>Yang dilakukan</h3>
+            <ul class="doc-list">
+              <li>Tampilan 3D (pemandangan, rel, bangunan) digambar di resolusi lebih rendah, lalu diperbesar kembali ke ukuran layar pakai upscaler pintar. Kartu grafis jadi lebih ringan kerjanya, jadi rute berat bisa jalan lebih lancar.</li>
+              <li>Ada dua upscaler yang bisa dipilih: FSR dari AMD dan SGSR dari Qualcomm. Dua-duanya dirancang biar garis tepi tetap bersih waktu gambar diperbesar.</li>
+              <li>Kabin, meteran, dan panel lain di layar tetap di resolusi penuh, jadi teks dan jarumnya tetap tajam.</li>
+              <li>File rute atau kereta nggak diubah sama sekali. Yang terpengaruh cuma cara gambar 3D ditampilkan saat kamu main.</li>
+              <li>Setelan bisa diubah selagi rute jalan, dan langsung berlaku tanpa perlu restart.</li>
+              <li>Kalau ada masalah, ekstensinya mundur dan BVE menggambar seperti biasa, jadi game tetap jalan.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h3>Sebelum mulai</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Komponen</th><th>Kebutuhan</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>BVE Trainsim</td><td>5.x (diuji di 5.8) atau 6.x</td></tr>
+                  <tr><td>BveEX</td><td>2.0 atau lebih baru, sudah terpasang</td></tr>
+                  <tr><td>.NET Framework</td><td>4.8, sudah ada di Windows 10/11</td></tr>
+                  <tr><td>Setting</td><td>Nggak ada. BveEX yang deteksi sendiri.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="doc-callout">BveEX dibuat automatic9045 dan nggak ikut di unduhan ini. Kalau belum punya, ikuti tutorial BveEX di bagian berikutnya dari <a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">halaman download resmi BveEX</a> dan pasang rilisan terbarunya. Setelah itu jalankan BVE sekali supaya foldernya kebentuk.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>1. Pasang BveEX (khusus pertama kali)</h3>
+            <p>Lewati bagian ini kalau BveEX terbaru sudah terpasang dan berfungsi di PC kamu. Kalau belum:</p>
+            <ol class="doc-steps">
+              <li><strong>Buka <a href="https://bveex.okaoka-depot.com/download" target="_blank" rel="noopener">halaman download resmi BveEX</a>.</strong> Ambil rilisan terbarunya. Versi exe installer yang direkomendasikan. Kalau halamannya bilang server sedang sibuk dan minta download langsung dari GitHub, pakai <a href="https://github.com/automatic9045/BveEX/releases/latest/" target="_blank" rel="noopener">rilisan terbaru di GitHub</a> sebagai gantinya.</li>
+              <li><strong>Jalankan installer-nya.</strong> Buka <code>BveEx_(version)_Setup.exe</code> yang sudah didownload dan ikuti petunjuk di layar. Hak administrator nggak diperlukan.</li>
+              <li><strong>Tes dulu.</strong> Jalankan BVE lalu buka skenario sampel BveEX (skenario sampel sederhana bisa dipakai). Error bisa muncul pas loading dan hilang sebelum loading selesai. Kalau skenarionya kebuka tanpa error yang tersisa, BveEX sudah siap.</li>
+            </ol>
+            <p class="doc-callout">Di BVE 5.8, exe installer biasanya menangani setup tambahan BVE 5 secara otomatis. Kalau BveEX jalan di BVE 6 tapi nggak di BVE 5, ikuti <a href="https://bveex.okaoka-depot.com/download/bve5support/" target="_blank" rel="noopener">halaman dukungan BVE 5</a> resminya.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>2. Unduh dan ekstrak</h3>
+            <p>Ambil <code>MVSuperResolution.zip</code> dari panel di halaman ini, lalu ekstrak ke tempat yang gampang dicari, misalnya Desktop. Isinya cuma satu file, <code>MVSuperResolution.dll</code>. Nggak ada file konfigurasi yang perlu disiapkan; setelan bawaannya sudah jalan.</p>
+            <p class="doc-callout">Kalau pakai Windows Explorer buat ekstrak, unblock ZIP-nya dulu: klik kanan <code>MVSuperResolution.zip</code> &rarr; Properties &rarr; centang <strong>Unblock</strong> (kalau muncul) &rarr; OK, lalu ekstrak. Ini mencegah tanda file unduhan Windows ikut ke DLL, yang bikin .NET menolak memuatnya dengan &ldquo;Operation is not supported (0x80131515)&rdquo;. Berlaku juga waktu memperbarui.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>3. Taruh di tempatnya</h3>
+            <ol class="doc-steps">
+              <li><strong>Tutup BVE dulu.</strong> DLL yang sedang dipakai nggak bisa ditimpa.</li>
+              <li><strong>Buka folder Extensions BveEX.</strong> Kalau standar, lokasinya <code>C:\Users\Public\Documents\BveEx\2.0\Extensions</code>.</li>
+              <li><strong>Tempel DLL-nya di sana.</strong> Selesai. Bisa ditaruh sebelahan sama MVquickload dan MVMiniMemory.</li>
+              <li><strong>Jalankan BVE dan buka rute.</strong> MVSuperResolution langsung jalan sendiri dan tampilan 3D-nya langsung diperbesar. Bisa juga dinyalakan atau dimatikan dari dialog versi ekstensi BVE.</li>
+            </ol>
+            <pre class="code-block">C:\Users\Public\Documents\BveEx\2.0\Extensions\
+   MVSuperResolution.dll
+   MVQuickLoad.dll        (opsional, disarankan)
+   MVMiniMemory.dll       (opsional, disarankan)</pre>
+            <p class="doc-warn">Jangan biarkan dua versi bersamaan. Kalau masih ada <code>MVSuperResolution.dll</code> lama, file <code>.disabled</code>, atau backup dengan nama lain, hapus dulu. Dua DLL dengan fungsi sama bakal bertabrakan.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>4. Pilih setelan</h3>
+            <p>Klik kanan jendela utama BVE lalu pilih <strong>MVSuperResolution settings...</strong>. Akan muncul jendela kecil berisi semua pilihan. Setiap perubahan langsung disimpan dan berlaku buat rute yang lagi jalan, jadi kamu bisa lihat bedanya saat itu juga. Kalau sudah selesai, tutup jendelanya; BVE nggak perlu di-restart.</p>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Pengaturan</th><th>Fungsinya</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>Enable upscaling</code></td><td>Nyalakan atau matikan efeknya. Kalau off, BVE menggambar seperti biasa.</td></tr>
+                  <tr><td><code>Quality preset</code></td><td>Seberapa rendah tampilan 3D digambar sebelum diperbesar. <em>Ultra Quality</em> (77%) paling mirip aslinya, lalu <em>Quality</em> (67%, default), <em>Balanced</em> (59%), <em>Performance</em> (50%, paling ringan), atau <em>Custom</em>.</td></tr>
+                  <tr><td><code>Method</code></td><td>Upscaler yang dipakai buat memperbesar. <em>FSR</em> (AMD, default) dan <em>SGSR</em> / <em>SGSR-Edge</em> (Qualcomm) sama-sama memberi gambar halus dengan garis tepi bersih; SGSR-Edge lebih hati-hati di garis diagonal. <em>Bilinear</em> itu upscale sederhana buat pembanding, dan <em>Off</em> berarti tanpa upscale.</td></tr>
+                  <tr><td><code>Render resolution (%)</code></td><td>Sama seperti preset tapi dalam angka. Makin rendah makin ringan buat kartu grafis dan makin cepat; makin tinggi makin tajam gambarnya. Kalau angka ini diubah, presetnya jadi Custom.</td></tr>
+                  <tr><td><code>FSR sharpness (stops)</code></td><td>Seberapa kuat FSR menambah ketajaman. Makin rendah makin tajam, makin tinggi makin lembut.</td></tr>
+                  <tr><td><code>SGSR profile</code></td><td><em>Quality</em> (default) atau <em>Reference</em>. Quality berisi beberapa perbaikan kecil dari versi Qualcomm yang lebih baru.</td></tr>
+                  <tr><td><code>SGSR edge threshold</code>, <code>SGSR edge sharpness</code></td><td>Penyetelan halus buat metode SGSR-Edge. Biarkan default dulu.</td></tr>
+                  <tr><td><code>Write log</code>, <code>Safe mode</code></td><td>Buat diagnosa. Biarkan saja kecuali lagi nyari masalah.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="doc-callout">Di rute berat, coba dulu preset Quality atau Balanced. Kalau mau lebih banyak frame, turun ke Performance; kalau gambarnya terasa terlalu lembut, naik lagi ke arah Ultra Quality. Bisa diubah sambil jalan jadi langsung kelihatan bedanya. Tombol <strong>Licenses</strong> menampilkan teks lisensi lengkap AMD FSR dan Qualcomm SGSR.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>5. Cek hasilnya</h3>
+            <p>Buka rute yang pemandangannya banyak lalu bandingkan kelancaran geraknya saat ekstensi menyala dan mati (paling gampang lewat kotak <code>Enable upscaling</code> di jendela setelan). Rute berat paling kerasa manfaatnya; rute ringan mungkin sudah cukup cepat jadi bedanya tipis. Kalau kecepatannya nggak berubah, mungkin yang jadi hambatan bukan kartu grafisnya tapi CPU.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>Catatan</h3>
+            <ul class="doc-list">
+              <li>Yang diproses cuma tampilan 3D. Kabin dan panel di layar sengaja nggak di-upscale supaya tetap tajam.</li>
+              <li>Gambar diperbesar satu per satu (nggak pakai info gerakan), jadi waktu bergerak sangat cepat bisa ada sedikit kedipan. Itu wajar buat cara upscale seperti ini; preset kualitas yang lebih tinggi atau SGSR-Edge bisa mengurangi.</li>
+              <li>Bisa dipakai bareng MVquickload dan MVMiniMemory; mereka nggak saling ganggu.</li>
+              <li>Build ini memang sengaja nggak nulis log saat dipakai normal, jadi jangan cari file log.</li>
+            </ul>
+          </section>
+
+          <section class="doc-section">
+            <h3>Pemecahan masalah</h3>
+            <div class="doc-table-wrap">
+              <table class="doc-table">
+                <thead>
+                  <tr><th>Gejala</th><th>Yang bisa dilakukan</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Frame rate nggak berubah</td><td>Mungkin rutenya sudah ringan, atau hambatannya di CPU bukan kartu grafis. Coba rute yang lebih berat dan bandingkan dengan <code>Enable upscaling</code> dimatikan.</td></tr>
+                  <tr><td>Gambar kelihatan buram atau terlalu lembut</td><td>Naikkan preset kualitas (ke arah Ultra Quality) atau Render resolution, atau coba SGSR-Edge. Turunkan FSR sharpness buat hasil lebih tajam.</td></tr>
+                  <tr><td>Jendela setelan nggak mau kebuka</td><td>Pastikan DLL-nya langsung di dalam <code>Extensions</code> (bukan subfolder), cuma ada satu salinan, dan BveEX terbaru sudah terpasang. Klik kanan jendela utama BVE lalu pilih &ldquo;MVSuperResolution settings...&rdquo;.</td></tr>
+                  <tr><td>BVE error pas mulai</td><td>Pastikan BveEX 2.0+ dan .NET 4.8 terpasang, dan cuma ada satu DLL MVSuperResolution di Extensions.</td></tr>
+                  <tr><td>Ada yang tampak aneh di rute</td><td>Matikan <code>Enable upscaling</code> atau lepas DLL-nya dan buka ulang buat mastiin masalahnya bukan dari rutenya.</td></tr>
+                  <tr><td>Muncul &ldquo;Operation is not supported (0x80131515)&rdquo;</td><td>Tanda blokir file unduhan Windows ikut ke DLL. Tutup BVE, klik kanan <code>MVSuperResolution.dll</code> yang sudah terpasang &rarr; Properties &rarr; centang <strong>Unblock</strong> (kalau muncul) &rarr; Apply, lalu jalankan BVE lagi. Buat update berikutnya, unblock ZIP-nya sebelum diekstrak.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="doc-section">
+            <h3>Tanpa garansi dan dukungan</h3>
+            <p class="doc-warn">MVSuperResolution dirilis apa adanya, tanpa garansi apa pun. Bug, error, crash, atau masalah kompatibilitas bisa saja terjadi saat kamu memakainya, jadi pakai dengan kesadaran itu dan atas risiko kamu sendiri. Dukungan tidak disediakan, dan perbaikan juga tidak dijanjikan.</p>
+          </section>
+
+          <section class="doc-section">
+            <h3>Tentang</h3>
+            <p>MVSuperResolution v1.0.0.0 dibuat MoltenVertex. Konten situs &copy; 2026 MoltenVertex. BveEX dibuat automatic9045 dan nggak ikut di unduhan ini. Upscaling-nya memakai algoritma dari AMD (FSR 1) dan Qualcomm (SGSR 1); lisensinya bisa dilihat lewat tombol <strong>Licenses</strong> di jendela setelan.</p>
+          </section>
+        </div>
+
+      </article>
+
+      <aside class="doc-aside">
+        <div class="card download-card">
+          <div class="panel-header">
+            <span class="line-badge">Files</span>
+            <span class="panel-title">Downloads</span>
+          </div>
+
+          <div class="lang-panel" data-lang="en" lang="en">
+            <p class="dl-note">Version 1.0.0.0 &middot; BveEX extension</p>
+            <ul class="download-list">
+              <li><a href="downloads/MVSuperResolution.zip" download><span class="file-type">ZIP</span><span><strong>MVSuperResolution.zip</strong><small>Contains MVSuperResolution.dll · BVE 5/6</small></span></a></li>
+            </ul>
+            <p class="dl-hash"><span class="hash-label">SHA-256 Checksum (ZIP)</span><code>1e021f8542a8d7f7f3e279f4cd4c4e697ec3d00ac0346d3e914aa4b58f0e9653</code></p>
+            <p class="dl-note">BveEX isn't included. Install BveEX 2.0+ first, then copy the DLL into <code>C:\Users\Public\Documents\BveEx\2.0\Extensions</code>. Works standalone, and alongside MVquickload and MVMiniMemory.</p>
+            <div class="donate-slot">
+              <script type="text/javascript" src="https://storage.sociabuzz.com/storage/js/main/buttononwebsite/index.min.js"></script>
+              <script>
+                sbBoW.draw('moltenvertex', 'U3VwcG9ydCBNZSE=', 'position-top-middle', '#ff9900', '#FFFFFF');
+                (function () {
+                  var slot = document.currentScript ? document.currentScript.closest('.donate-slot') : null;
+                  if (!slot) return;
+                  var tries = 0;
+                  (function grab() {
+                    var wrapper = slot.querySelector(':scope > #wrapperFloatingBtn');
+                    if (!wrapper) {
+                      wrapper = document.querySelector('#wrapperFloatingBtn:not([data-moved])');
+                    }
+                    if (wrapper) {
+                      wrapper.dataset.moved = '1';
+                      wrapper.style.position = 'static';
+                      wrapper.style.zIndex = 'auto';
+                      wrapper.style.width = 'auto';
+                      slot.appendChild(wrapper);
+                    } else if (tries++ < 40) {
+                      setTimeout(grab, 50);
+                    }
+                  })();
+                  /* Modal lives outside the card so it is never clipped and the close button stays clickable */
+                  slot.addEventListener('click', function (e) {
+                    if (e.target.closest('#btnModal')) {
+                      setTimeout(function () {
+                        ['sbModalOverlay', 'sbModal'].forEach(function (id) {
+                          var el = document.getElementById(id);
+                          if (el && el.parentElement !== document.body) document.body.appendChild(el);
+                        });
+                      }, 0);
+                    }
+                  });
+                })();
+              </script>
+            </div>
+          </div>
+
+          <div class="lang-panel" data-lang="jp" lang="ja">
+            <p class="dl-note">バージョン 1.0.0.0 &middot; BveEX拡張</p>
+            <ul class="download-list">
+              <li><a href="downloads/MVSuperResolution.zip" download><span class="file-type">ZIP</span><span><strong>MVSuperResolution.zip</strong><small>MVSuperResolution.dll 入り · BVE 5/6</small></span></a></li>
+            </ul>
+            <p class="dl-hash"><span class="hash-label">SHA-256 チェックサム (ZIP)</span><code>1e021f8542a8d7f7f3e279f4cd4c4e697ec3d00ac0346d3e914aa4b58f0e9653</code></p>
+            <p class="dl-note">BveEXは含まれません。BveEX 2.0以降を先に入れてから、DLLを<code>C:\Users\Public\Documents\BveEx\2.0\Extensions</code>にコピーしてください。単体でも、MVquickloadやMVMiniMemoryと一緒でも使えます。</p>
+            <div class="donate-slot">
+              <script type="text/javascript" src="https://storage.sociabuzz.com/storage/js/main/buttononwebsite/index.min.js"></script>
+              <script>
+                sbBoW.draw('moltenvertex', '44K144Od44O844OI44GX44Gm44GP44Gg44GV44GE', 'position-top-middle', '#ff9900', '#FFFFFF');
+                (function () {
+                  var slot = document.currentScript ? document.currentScript.closest('.donate-slot') : null;
+                  if (!slot) return;
+                  var tries = 0;
+                  (function grab() {
+                    var wrapper = slot.querySelector(':scope > #wrapperFloatingBtn');
+                    if (!wrapper) {
+                      wrapper = document.querySelector('#wrapperFloatingBtn:not([data-moved])');
+                    }
+                    if (wrapper) {
+                      wrapper.dataset.moved = '1';
+                      wrapper.style.position = 'static';
+                      wrapper.style.zIndex = 'auto';
+                      wrapper.style.width = 'auto';
+                      slot.appendChild(wrapper);
+                    } else if (tries++ < 40) {
+                      setTimeout(grab, 50);
+                    }
+                  })();
+                  /* Modal lives outside the card so it is never clipped and the close button stays clickable */
+                  slot.addEventListener('click', function (e) {
+                    if (e.target.closest('#btnModal')) {
+                      setTimeout(function () {
+                        ['sbModalOverlay', 'sbModal'].forEach(function (id) {
+                          var el = document.getElementById(id);
+                          if (el && el.parentElement !== document.body) document.body.appendChild(el);
+                        });
+                      }, 0);
+                    }
+                  });
+                })();
+              </script>
+            </div>
+          </div>
+
+          <div class="lang-panel" data-lang="id" lang="id">
+            <p class="dl-note">Versi 1.0.0.0 &middot; Ekstensi BveEX</p>
+            <ul class="download-list">
+              <li><a href="downloads/MVSuperResolution.zip" download><span class="file-type">ZIP</span><span><strong>MVSuperResolution.zip</strong><small>Isinya MVSuperResolution.dll · BVE 5/6</small></span></a></li>
+            </ul>
+            <p class="dl-hash"><span class="hash-label">SHA-256 Checksum (ZIP)</span><code>1e021f8542a8d7f7f3e279f4cd4c4e697ec3d00ac0346d3e914aa4b58f0e9653</code></p>
+            <p class="dl-note">BveEX nggak ikut. Pasang BveEX 2.0+ dulu, lalu taruh DLL-nya di <code>C:\Users\Public\Documents\BveEx\2.0\Extensions</code>. Jalan sendiri juga bisa, dan aman bareng MVquickload serta MVMiniMemory.</p>
+            <div class="donate-slot">
+              <script type="text/javascript" src="https://storage.sociabuzz.com/storage/js/main/buttononwebsite/index.min.js"></script>
+              <script>
+                sbBoW.draw('moltenvertex', 'RHVrdW5nIFNheWEh', 'position-top-middle', '#ff9900', '#FFFFFF');
+                (function () {
+                  var slot = document.currentScript ? document.currentScript.closest('.donate-slot') : null;
+                  if (!slot) return;
+                  var tries = 0;
+                  (function grab() {
+                    var wrapper = slot.querySelector(':scope > #wrapperFloatingBtn');
+                    if (!wrapper) {
+                      wrapper = document.querySelector('#wrapperFloatingBtn:not([data-moved])');
+                    }
+                    if (wrapper) {
+                      wrapper.dataset.moved = '1';
+                      wrapper.style.position = 'static';
+                      wrapper.style.zIndex = 'auto';
+                      wrapper.style.width = 'auto';
+                      slot.appendChild(wrapper);
+                    } else if (tries++ < 40) {
+                      setTimeout(grab, 50);
+                    }
+                  })();
+                  /* Modal lives outside the card so it is never clipped and the close button stays clickable */
+                  slot.addEventListener('click', function (e) {
+                    if (e.target.closest('#btnModal')) {
+                      setTimeout(function () {
+                        ['sbModalOverlay', 'sbModal'].forEach(function (id) {
+                          var el = document.getElementById(id);
+                          if (el && el.parentElement !== document.body) document.body.appendChild(el);
+                        });
+                      }, 0);
+                    }
+                  });
+                })();
+              </script>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <div class="statusbar">
+    <span>MVSuperResolution v1.0.0.0</span>
+    <span>BVE 5 / BVE 6 &middot; BveEX 2.0+</span>
+    <span>MVSuperResolution by MoltenVertex</span>
+    <span id="statusText" style="margin-left:auto">MoltenVertex</span>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var buttons = document.querySelectorAll('.lang-btn');
+      var langMap = { en: 'en', jp: 'ja', id: 'id' };
+
+      function applyLanguage(lang) {
+        if (!langMap[lang]) lang = 'en';
+        root.dataset.lang = lang;
+        root.lang = langMap[lang];
+        buttons.forEach(function (button) {
+          button.setAttribute('aria-pressed', button.dataset.lang === lang ? 'true' : 'false');
+        });
+      }
+
+      buttons.forEach(function (button) {
+        button.addEventListener('click', function () {
+          var lang = button.dataset.lang;
+          applyLanguage(lang);
+          try { localStorage.setItem('mv-lang', lang); } catch (e) { }
+        });
+      });
+
+      applyLanguage(root.dataset.lang || 'en');
+    })();
+  </script>
+
+</body>
+
+</html>
