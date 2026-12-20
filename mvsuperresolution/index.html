@@ -92,7 +92,8 @@
               <li>Nothing in your route or train files is changed. It only affects how the 3D picture is drawn while you play.</li>
               <li>Settings can be changed while a route is running; changes apply right away, no restart needed.</li>
               <li>If something goes wrong, it steps aside and lets BVE draw normally, so the game keeps working.</li>
-              <li>Thin wires and fences look cleaner. It follows the anisotropic filtering level you already set in BVE and adds matching edge smoothing before it enlarges the scene.</li>
+              <li>Thin wires and fences look cleaner. Antialiasing is now its own setting in the MVSuperResolution window, so you can tune it without changing BVE's anisotropic filtering.</li>
+              <li>Resizing the BVE window is safe while this extension is active.</li>
             </ul>
           </section>
 
@@ -192,7 +193,7 @@
                 <tbody>
                   <tr><td>No difference in frame rate</td><td>The route may already be light, or your CPU is the bottleneck rather than the graphics card. Try a heavier route and compare with <code>Enable upscaling</code> off.</td></tr>
                   <tr><td>Picture looks blurry or too soft</td><td>Raise the quality preset (toward Ultra Quality) or Render resolution, or try SGSR-Edge. Lower FSR sharpness for a crisper result.</td></tr>
-                  <tr><td>Thin wires still look jagged</td><td>Raise BVE's anisotropic filtering setting or use a higher quality preset. Very thin objects can still shimmer a little.</td></tr>
+                  <tr><td>Thin wires still look jagged</td><td>Raise the Antialiasing (MSAA) setting in the MVSuperResolution window or use a higher quality preset. Very thin objects can still shimmer a little.</td></tr>
                   <tr><td>The settings window won't open</td><td>Make sure the DLL sits directly in <code>Extensions</code> (not in a subfolder), there's only one copy, and the latest BveEX is installed. Right-click BVE's main window and choose &ldquo;MVSuperResolution settings...&rdquo;.</td></tr>
                   <tr><td>BVE won't start</td><td>Make sure BveEX 2.0+ and .NET Framework 4.8 are installed, and that there's only one MVSuperResolution DLL in Extensions.</td></tr>
                   <tr><td>Something looks off in a route</td><td>Turn off <code>Enable upscaling</code> or take the DLL out and reload to see if the problem is with the route itself.</td></tr>
@@ -235,7 +236,8 @@
               <li>路線や車両のファイルは一切変更しません。プレイ中の3D画面の描き方だけに影響します。</li>
               <li>路線を走らせたまま設定を変えられます。変更はすぐに反映され、再起動は不要です。</li>
               <li>何か問題が起きたときは拡張が休止してBVEが通常どおり描くので、ゲームはそのまま動きます。</li>
-              <li>細い電線やフェンスのギザギザが目立ちにくくなりました。BVEで設定した異方性フィルタの値に合わせて、拡大前に輪郭を整えます。</li>
+              <li>細い電線やフェンスのギザギザが目立ちにくくなりました。アンチエイリアスはMVSuperResolutionの設定画面で個別に変更でき、BVEの異方性フィルタ設定には依存しません。</li>
+              <li>BVEのウィンドウをサイズ変更しているときも安全に動作します。</li>
             </ul>
           </section>
 
@@ -335,7 +337,7 @@
                 <tbody>
                   <tr><td>フレームレートが変わらない</td><td>路線が軽いか、ボトルネックがグラフィックカードではなくCPUかもしれません。重い路線で<code>Enable upscaling</code>をオフにして比べてください。</td></tr>
                   <tr><td>画質がぼやける／やわらかすぎる</td><td>品質プリセットを上げる（Ultra Quality側へ）か、Render resolutionを上げる、またはSGSR-Edgeを試してください。FSR sharpnessを下げるとくっきりします。</td></tr>
-                  <tr><td>細い電線がまだギザギザする</td><td>BVEの異方性フィルタ設定を上げるか、品質プリセットを上げてください。極端に細い物は少しちらつくことがあります。</td></tr>
+                  <tr><td>細い電線がまだギザギザする</td><td>MVSuperResolutionの設定画面で「アンチエイリアス (MSAA)」を上げるか、品質プリセットを上げてください。極端に細い物は少しちらつくことがあります。</td></tr>
                   <tr><td>設定画面が開かない</td><td>DLLが<code>Extensions</code>の直下（サブフォルダではない）に1つだけあるか、最新のBveEXが入っているか確認してください。BVEのメインウィンドウを右クリックして「MVSuperResolution settings...」を選びます。</td></tr>
                   <tr><td>BVEが起動しない</td><td>BveEX 2.0以降と.NET Framework 4.8が入っているか、ExtensionsにMVSuperResolutionのDLLが1つだけか確認してください。</td></tr>
                   <tr><td>路線の見た目がおかしい</td><td><code>Enable upscaling</code>をオフにするかDLLを外して開き直し、路線側の問題か確かめてください。</td></tr>
@@ -378,7 +380,8 @@
               <li>File rute atau kereta nggak diubah sama sekali. Yang terpengaruh cuma cara gambar 3D ditampilkan saat kamu main.</li>
               <li>Setelan bisa diubah selagi rute jalan, dan langsung berlaku tanpa perlu restart.</li>
               <li>Kalau ada masalah, ekstensinya mundur dan BVE menggambar seperti biasa, jadi game tetap jalan.</li>
-              <li>Kabel tipis dan pagi kini lebih rapi. Ekstensi mengikuti setelan anisotropic filtering yang sudah kamu pakai di BVE, lalu merapikan tepi gambar sebelum memperbesar.</li>
+              <li>Kabel tipis dan pagi kini lebih rapi. Anti-aliasing sekarang punya setelan sendiri di jendela MVSuperResolution, jadi bisa diatur tanpa mengubah anisotropic filtering di BVE.</li>
+              <li>Mengubah ukuran jendela BVE tetap aman saat ekstensi ini aktif.</li>
             </ul>
           </section>
 
@@ -478,7 +481,7 @@
                 <tbody>
                   <tr><td>Frame rate nggak berubah</td><td>Mungkin rutenya sudah ringan, atau hambatannya di CPU bukan kartu grafis. Coba rute yang lebih berat dan bandingkan dengan <code>Enable upscaling</code> dimatikan.</td></tr>
                   <tr><td>Gambar kelihatan buram atau terlalu lembut</td><td>Naikkan preset kualitas (ke arah Ultra Quality) atau Render resolution, atau coba SGSR-Edge. Turunkan FSR sharpness buat hasil lebih tajam.</td></tr>
-                  <tr><td>Kabel tipis masih kelihatan bergerigi</td><td>Naikkan setelan anisotropic filtering di BVE atau pakai preset kualitas yang lebih tinggi. Benda yang sangat tipis masih bisa sedikit berkedip.</td></tr>
+                  <tr><td>Kabel tipis masih kelihatan bergerigi</td><td>Naikkan setelan Anti-aliasing (MSAA) di jendela MVSuperResolution atau pakai preset kualitas yang lebih tinggi. Benda yang sangat tipis masih bisa sedikit berkedip.</td></tr>
                   <tr><td>Jendela setelan nggak mau kebuka</td><td>Pastikan DLL-nya langsung di dalam <code>Extensions</code> (bukan subfolder), cuma ada satu salinan, dan BveEX terbaru sudah terpasang. Klik kanan jendela utama BVE lalu pilih &ldquo;MVSuperResolution settings...&rdquo;.</td></tr>
                   <tr><td>BVE error pas mulai</td><td>Pastikan BveEX 2.0+ dan .NET 4.8 terpasang, dan cuma ada satu DLL MVSuperResolution di Extensions.</td></tr>
                   <tr><td>Ada yang tampak aneh di rute</td><td>Matikan <code>Enable upscaling</code> atau lepas DLL-nya dan buka ulang buat mastiin masalahnya bukan dari rutenya.</td></tr>
@@ -513,7 +516,7 @@
             <ul class="download-list">
               <li><a href="downloads/MVSuperResolution.zip" download><span class="file-type">ZIP</span><span><strong>MVSuperResolution.zip</strong><small>Contains MVSuperResolution.dll · BVE 5/6</small></span></a></li>
             </ul>
-            <p class="dl-hash"><span class="hash-label">SHA-256 Checksum (ZIP)</span><code>b56e866a31d0e067d69f281910e0041bbf2424d7cf1362fa42e09361e3cf3fa9</code></p>
+            <p class="dl-hash"><span class="hash-label">SHA-256 Checksum (ZIP)</span><code>a42ef30100cae57afe6868f101b011ece96ae32267d07c1ae11b23c9016f928f</code></p>
             <p class="dl-note">BveEX isn't included. Install BveEX 2.0+ first, then copy the DLL into <code>C:\Users\Public\Documents\BveEx\2.0\Extensions</code>. Works standalone, and alongside MVquickload and MVMiniMemory.</p>
             <div class="donate-slot">
               <script type="text/javascript" src="https://storage.sociabuzz.com/storage/js/main/buttononwebsite/index.min.js"></script>
@@ -559,7 +562,7 @@
             <ul class="download-list">
               <li><a href="downloads/MVSuperResolution.zip" download><span class="file-type">ZIP</span><span><strong>MVSuperResolution.zip</strong><small>MVSuperResolution.dll 入り · BVE 5/6</small></span></a></li>
             </ul>
-            <p class="dl-hash"><span class="hash-label">SHA-256 チェックサム (ZIP)</span><code>b56e866a31d0e067d69f281910e0041bbf2424d7cf1362fa42e09361e3cf3fa9</code></p>
+            <p class="dl-hash"><span class="hash-label">SHA-256 チェックサム (ZIP)</span><code>a42ef30100cae57afe6868f101b011ece96ae32267d07c1ae11b23c9016f928f</code></p>
             <p class="dl-note">BveEXは含まれません。BveEX 2.0以降を先に入れてから、DLLを<code>C:\Users\Public\Documents\BveEx\2.0\Extensions</code>にコピーしてください。単体でも、MVquickloadやMVMiniMemoryと一緒でも使えます。</p>
             <div class="donate-slot">
               <script type="text/javascript" src="https://storage.sociabuzz.com/storage/js/main/buttononwebsite/index.min.js"></script>
@@ -605,7 +608,7 @@
             <ul class="download-list">
               <li><a href="downloads/MVSuperResolution.zip" download><span class="file-type">ZIP</span><span><strong>MVSuperResolution.zip</strong><small>Isinya MVSuperResolution.dll · BVE 5/6</small></span></a></li>
             </ul>
-            <p class="dl-hash"><span class="hash-label">SHA-256 Checksum (ZIP)</span><code>b56e866a31d0e067d69f281910e0041bbf2424d7cf1362fa42e09361e3cf3fa9</code></p>
+            <p class="dl-hash"><span class="hash-label">SHA-256 Checksum (ZIP)</span><code>a42ef30100cae57afe6868f101b011ece96ae32267d07c1ae11b23c9016f928f</code></p>
             <p class="dl-note">BveEX nggak ikut. Pasang BveEX 2.0+ dulu, lalu taruh DLL-nya di <code>C:\Users\Public\Documents\BveEx\2.0\Extensions</code>. Jalan sendiri juga bisa, dan aman bareng MVquickload serta MVMiniMemory.</p>
             <div class="donate-slot">
               <script type="text/javascript" src="https://storage.sociabuzz.com/storage/js/main/buttononwebsite/index.min.js"></script>
